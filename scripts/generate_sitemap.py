@@ -32,8 +32,6 @@ def lang_dirs():
 
 def main():
     langs = lang_dirs()
-    if not langs:
-        sys.exit(f"В {BASE} нет собранных языков")
 
     # маршрут (относительный путь html) -> {lang: url}
     pages = {}
@@ -43,6 +41,11 @@ def main():
             pages.setdefault(route, {})[lang.name] = f"{HOST}/{lang.name}/{route}"
 
     urlset = ET.Element(f"{{{NS}}}urlset")
+    if not pages:
+        # языков ещё нет — только лендинг
+        node = ET.SubElement(urlset, f"{{{NS}}}url")
+        ET.SubElement(node, f"{{{NS}}}loc").text = f"{HOST}/"
+        ET.SubElement(node, f"{{{NS}}}lastmod").text = date.today().isoformat()
     for route in sorted(pages):
         by_lang = pages[route]
         for lang_code, url in sorted(by_lang.items()):
@@ -61,8 +64,8 @@ def main():
     (Path(BASE) / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\n\nSitemap: {HOST}/sitemap.xml\n")
 
-    print(f"sitemap: {len(pages)} страниц, языки: "
-          f"{', '.join(l.name for l in langs)}")
+    print(f"sitemap: {len(pages) or 1} страниц, языки: "
+          f"{', '.join(l.name for l in langs) or '-'}")
 
 
 if __name__ == "__main__":

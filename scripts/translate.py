@@ -64,13 +64,18 @@ Address the reader as in the original text.
 BATCH_SIZE = 20  # сегментов за запрос
 
 
-def needs_translation(entry, include_fuzzy):
-    if entry.msgstr:
-        return False
+def needs_translation(entry, args):
     if entry.msgid.strip() == "":
         return False
     if entry.flags and "fuzzy" in entry.flags:
-        return include_fuzzy
+        if not args.include_fuzzy:
+            return False
+    elif entry.msgstr and not args.overwrite:
+        return False
+    if args.min_backticks:
+        pairs = entry.msgid.count("`") // 2
+        if pairs < args.min_backticks:
+            return False
     return True
 
 
@@ -103,6 +108,8 @@ def translate_batch(client_args, system, segments, lang_name):
         ],
         "temperature": 0.2,
     }
+    if client_args.reasoning_effort:
+        body["reasoning_effort"] = client_args.reasoning_effort
     req = urllib.request.Request(
         client_args.base_url.rstrip("/") + "/chat/completions",
         data=json.dumps(body).encode(),
@@ -131,6 +138,13 @@ def main():
                                            "https://api.openai.com/v1"))
     ap.add_argument("--include-fuzzy", action="store_true",
                     help="переводить и fuzzy-сегменты")
+    ap.add_argument("--overwrite", action="store_true",
+                    help="переводить заново уже переведённые сегменты "
+                         "(второй проход)")
+    ap.add_argument("--min-backticks", type=int, default=0,
+                    help="только сегменты с >=N пар бэктиков (код внутри)")
+    ap.add_argument("--reasoning-effort", choices=["low", "medium", "high"],
+                    default=None, help="усилие рассуждений (xAI/Grok)")
     ap.add_argument("--limit", type=int, default=0,
                     help="максимум сегментов за прогон (0 = без лимита)")
     args = ap.parse_args()
@@ -139,7 +153,7 @@ def main():
         sys.exit("OPENAI_API_KEY не задан")
 
     po = polib.pofile(args.po)
-    todo = [e for e in po if needs_translation(e, args.include_fuzzy)]
+    todo = [e for e in po if needs_translation(e, args)]
     if args.limit:
         todo = todo[: args.limit]
     if not todo:

@@ -48,7 +48,15 @@ jobs:
           shopt -s nullglob
           for po in po/*.po; do
             lang=$(basename "$po" .po)
-            echo "=== Building $lang ==="
+            # публикуем язык только при >=10% переведённых сегментов
+            total=$(grep -c '^msgid "' "$po")
+            translated=$(awk '/^msgid "/{getline; if ($0 ~ /^msgstr "[^"]/) n++} END{print n+0}' "$po")
+            pct=$((translated * 100 / total))
+            echo "=== $lang: ${pct}% (${translated}/${total}) ==="
+            if [ "$pct" -lt 10 ]; then
+              echo "пропуск: меньше 10%"
+              continue
+            fi
             MDBOOK_BOOK__LANGUAGE="$lang" \
             MDBOOK_OUTPUT__HTML__SITE_URL="/mastering-ethereum-2/$lang/" \
               mdbook build -d "book/$lang"

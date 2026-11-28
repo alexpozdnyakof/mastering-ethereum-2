@@ -64,6 +64,7 @@ jobs:
 
       - name: Landing page, sitemap, robots
         run: |
+          mkdir -p book
           cp index.html book/index.html
           python3 scripts/generate_sitemap.py book \
             https://alexpozdnyakof.github.io/mastering-ethereum-2

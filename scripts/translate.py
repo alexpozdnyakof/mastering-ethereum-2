@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""LLM-перевод PO-каталогов книги.
+
+Отправляет непереведённые (или fuzzy) сегменты gettext-каталога в LLM
+через OpenAI-совместимый API и записывает перевод обратно в PO-файл.
+
+Использование:
+    export OPENAI_API_KEY=sk-...
+    python3 scripts/translate.py --po po/ru.po --lang "Russian" \
+        --model gpt-4o-mini --base-url https://api.openai.com/v1
+
+Опции окружения:
+    OPENAI_API_KEY   — ключ API (обязательно)
+    OPENAI_BASE_URL  — переопределяет --base-url
+"""
+
+import argparse
+import os
+import re
+import sys
+import time
+
+import polib
+
+GLOSSARY = {
+    "Russian": {
+        "smart contract": "смарт-контракт",
+        "reentrancy": "реентерабельность",
+        "gas": "газ",
+        "blockchain": "блокчейн",
+        "wallet": "кошелёк",
+        "private key": "закрытый ключ",
+        "transaction": "транзакция",
+        "overflow": "переполнение",
+        "underflow": "антипереполнение",
+        "stake": "стейк",
+        "validator": "валидатор",
+        "decorator": "декоратор",
+        "modifier": "модификатор",
+    },
+}
+
+SYSTEM_TEMPLATE = """You are a professional technical translator translating \
+"Mastering Ethereum, 2nd Edition" (O'Reilly) into {lang}.
+
+Rules:
+1. Translate the segment to {lang}. Preserve Markdown formatting exactly \
+(links, code spans, bold, italics, lists).
+2. NEVER translate code: text inside backticks, identifiers, function names, \
+file names, URLs must stay unchanged.
+3. Keep placeholders like {{name}}, %s, [text](url) intact.
+4. Use the established terminology consistently:
+{glossary}
+5. Tone: technical, precise, same style as the original. \
+Address the reader as in the original text.
+6. Output ONLY the translated segment, nothing else."""
+
+BATCH_SIZE = 20  # сегментов за запрос
+
+
+def needs_translation(entry, include_fuzzy):
+    if entry.msgstr:
+        return False
+    if entry.msgid.strip() == "":
+        return False
+    if entry.flags and "fuzzy" in entry.flags:
+        return include_fuzzy
+    return True
+
+
+def placeholders(text):
+    """Плейсхолдеры, которые обязаны сохраниться в переводе."""
+    return re.findall(r"`[^`]+`|{\w+}|%[sd]|\[[^\]]*\]\([^)]*\)", text)
+
+
+def validate(msgid, msgstr):
+    if sorted(placeholders(msgid)) != sorted(placeholders(msgstr)):
+        return False
+    return True
+
+
+def translate_batch(client_args, system, segments, lang_name):
+    import urllib.request
+    import json
+
+    items = "\n".join(
+        f"<seg id={i}>{s}</seg>" for i, s in enumerate(segments)
+    )
+    user = f"Translate each <seg> to {lang_name}. " \
+        f"Output format: one <seg id=N>translation</seg> per line.\n\n{items}"
+
+    body = {
+        "model": client_args.model,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        "temperature": 0.2,
+    }
+    req = urllib.request.Request(
+        client_args.base_url.rstrip("/") + "/chat/completions",
+        data=json.dumps(body).encode(),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=300) as resp:
+        data = json.loads(resp.read())
+    content = data["choices"][0]["message"]["content"]
+
+    results = {}
+    for m in re.finditer(r"<seg id=(\d+)>(.*?)</seg>", content, re.DOTALL):
+        results[int(m.group(1))] = m.group(2).strip()
+    return results, data.get("usage", {})
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--po", required=True, help="PO-файл для перевода")
+    ap.add_argument("--lang", required=True, help='Язык, напр. "Russian"')
+    ap.add_argument("--model", default=os.environ.get("MODEL", "gpt-4o-mini"))
+    ap.add_argument("--base-url",
+                    default=os.environ.get("OPENAI_BASE_URL",
+                                           "https://api.openai.com/v1"))
+    ap.add_argument("--include-fuzzy", action="store_true",
+                    help="переводить и fuzzy-сегменты")
+    ap.add_argument("--limit", type=int, default=0,
+                    help="максимум сегментов за прогон (0 = без лимита)")
+    args = ap.parse_args()
+
+    if not os.environ.get("OPENAI_API_KEY"):
+        sys.exit("OPENAI_API_KEY не задан")
+
+    po = polib.pofile(args.po)
+    todo = [e for e in po if needs_translation(e, args.include_fuzzy)]
+    if args.limit:
+        todo = todo[: args.limit]
+    if not todo:
+        print("Нечего переводить — каталог полон.")
+        return
+
+    glossary = GLOSSARY.get(args.lang, {})
+    gloss_lines = "\n".join(f'   "{k}" = "{v}"' for k, v in glossary.items())
+    system = SYSTEM_TEMPLATE.format(lang=args.lang, glossary=gloss_lines)
+
+    print(f"Перевожу {len(todo)} сегментов в {args.po} "
+          f"(модель: {args.model})")
+    total_tokens = 0
+    done = 0
+
+    for i in range(0, len(todo), BATCH_SIZE):
+        batch = todo[i : i + BATCH_SIZE]
+        for attempt in range(3):
+            try:
+                results, usage = translate_batch(
+                    args, system, [e.msgid for e in batch], args.lang)
+                break
+            except Exception as ex:
+                print(f"  retry {attempt + 1}/3: {ex}", file=sys.stderr)
+                time.sleep(10 * (attempt + 1))
+        else:
+            print("  батч пропущен после 3 попыток", file=sys.stderr)
+            continue
+
+        total_tokens += usage.get("total_tokens", 0)
+        for j, entry in enumerate(batch):
+            if j in results and validate(entry.msgid, results[j]):
+                entry.msgstr = results[j]
+                if "fuzzy" in entry.flags:
+                    entry.flags.remove("fuzzy")
+                done += 1
+            else:
+                print(f"  пропуск (плейсхолдеры не сошлись): "
+                      f"{entry.msgid[:60]}...", file=sys.stderr)
+        po.save()
+        print(f"  {min(i + BATCH_SIZE, len(todo))}/{len(todo)} "
+              f"сегментов (~{total_tokens} токенов)")
+
+    print(f"Готово: переведено {done}/{len(todo)} сегментов, "
+          f"итого ~{total_tokens} токенов.")
+
+
+if __name__ == "__main__":
+    main()

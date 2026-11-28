@@ -9,6 +9,12 @@
     python3 scripts/translate.py --po po/ru.po --lang "Russian" \
         --model gpt-4o-mini --base-url https://api.openai.com/v1
 
+Провайдеры (API совместимы с OpenAI, меняется только base-url и модель):
+    OpenAI    https://api.openai.com/v1
+    xAI/Grok  https://api.x.ai/v1
+    OpenRouter https://openrouter.ai/api/v1
+    локально  http://localhost:11434/v1 (Ollama) и т.п.
+
 Опции окружения:
     OPENAI_API_KEY   — ключ API (обязательно)
     OPENAI_BASE_URL  — переопределяет --base-url

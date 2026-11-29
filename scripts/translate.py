@@ -95,7 +95,7 @@ def needs_translation(entry, args):
 
 def placeholders(text):
     """Плейсхолдеры, которые обязаны сохраниться в переводе."""
-    return re.findall(r"`[^`]+`|{\w+}|%[sd]|\[[^\]]*\]\([^)]*\)", text)
+    return re.findall(r"`[^`]+`|{\w+}|%[sd]|https?://[^\s)]+", text)
 
 
 def validate(msgid, msgstr):

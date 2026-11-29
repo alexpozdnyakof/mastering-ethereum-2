@@ -13,34 +13,34 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Summary"
-msgstr ""
+msgstr "Resumen"
 
 msgid "Intro"
-msgstr ""
+msgstr "Introducción"
 
 msgid "Preface"
-msgstr ""
+msgstr "Prefacio"
 
 msgid "Chapter 1: What is Ethereum?"
-msgstr ""
+msgstr "Capítulo 1: ¿Qué es Ethereum?"
 
 msgid "Chapter 2: Ethereum Basics"
-msgstr ""
+msgstr "Capítulo 2: Fundamentos de Ethereum"
 
 msgid "Chapter 3: Ethereum Nodes"
-msgstr ""
+msgstr "Capítulo 3: Nodos de Ethereum"
 
 msgid "Chapter 4: Cryptography"
-msgstr ""
+msgstr "Capítulo 4: Criptografía"
 
 msgid "Chapter 5: Wallets"
-msgstr ""
+msgstr "Capítulo 5: Carteras"
 
 msgid "Chapter 6: Transactions"
-msgstr ""
+msgstr "Capítulo 6: Transacciones"
 
 msgid "Chapter 7: Smart Contracts and Solidity"
-msgstr ""
+msgstr "Capítulo 7: Contratos inteligentes y Solidity"
 
 msgid "Chapter 8: Smart Contracts and Vyper"
 msgstr ""

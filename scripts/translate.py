@@ -75,7 +75,43 @@ file names, URLs must stay unchanged.
 Address the reader as in the original text.
 6. Output ONLY the translated segment, nothing else."""
 
-BATCH_SIZE = 20  # сегментов за запрос
+BATCH_SIZE = 32  # сегментов за запрос (крупный батч = выше hit-rate кэша)
+
+# Стабильный «гайд стиля», дополняющий системный промпт до ~1k+ токенов.
+# Нужен, чтобы запросы попадали под порог автокэширования провайдера:
+# повторный input идёт по цене cached input (у grok-4.6: $0.50 vs $2.00).
+# Содержимое НЕ менять без необходимости — любое изменение инвалидирует кэш.
+CACHE_PAD = """
+
+## Style guide (reference material — follow consistently)
+
+### Formatting
+- Preserve all Markdown exactly: link targets, code spans with backticks,
+  bold/italic markers, heading levels, list structure, blockquote markers.
+- Never translate content inside backticks: identifiers, commands, file names.
+- Never translate URL paths; keep query strings unchanged.
+- Keep numeric formats as in the source (1,000,000.5 stays as is).
+
+### Numbers, units, notation
+- Keep gas amounts, ether amounts and addresses exactly as written.
+- Translate unit words when they are prose ("10 days" -> "10 дней"),
+  keep symbolic notation unchanged ("10 days" inside code stays).
+- Hex values (0x...) are never altered.
+
+### Tone
+- Technical, precise, neutral. The book addresses the reader directly.
+- Prefer established translations of technical terms; do not invent new ones.
+- When a term has no established translation, keep the English term.
+
+### Common patterns in this book
+- Chapter cross-references ("As we saw in Chapter 7") must keep the chapter
+  number intact and point to the same chapter.
+- Warnings and notes starting with "Note"/"Warning" keep their marker style.
+- Function signatures and decorators are code: never translate them.
+- Smart contract, transaction, block, address, wallet, key, signature,
+  gas, opcode, bytecode, compiler, deployment are core domain terms:
+  translate them the same way every time.
+"""
 
 
 def needs_translation(entry, args):
@@ -160,6 +196,16 @@ def main():
                     help="только сегменты с >=N пар бэктиков (код внутри)")
     ap.add_argument("--reasoning-effort", choices=["low", "medium", "high"],
                     default=None, help="усилие рассуждений (xAI/Grok)")
+    ap.add_argument("--batch-size", type=int, default=BATCH_SIZE)
+    ap.add_argument("--cache-pad", action="store_true",
+                    help="дополнить системный промпт стабильным гайдом "
+                         "для eligibility автокэша провайдера")
+    ap.add_argument("--estimate", action="store_true",
+                    help="оценить стоимость без вызовов API")
+    ap.add_argument("--input-price", type=float, default=2.0,
+                    help="$ за 1M входных токенов")
+    ap.add_argument("--output-price", type=float, default=6.0,
+                    help="$ за 1M выходных токенов")
     ap.add_argument("--limit", type=int, default=0,
                     help="максимум сегментов за прогон (0 = без лимита)")
     args = ap.parse_args()
@@ -169,6 +215,20 @@ def main():
 
     po = polib.pofile(args.po)
     todo = [e for e in po if needs_translation(e, args)]
+
+    if args.estimate:
+        inp = sum(len(e.msgid) for e in todo) / 4 \
+            + 500 * max(1, (len(todo) + args.batch_size - 1) // args.batch_size)
+        out = sum(len(e.msgid) for e in todo) / 3.2
+        cost = inp / 1e6 * args.input_price + out / 1e6 * args.output_price
+        cost_cached = inp / 1e6 * 0.5 + out / 1e6 * args.output_price
+        print(f"Сегментов: {len(todo)}")
+        print(f"Input:  ~{inp:,.0f} токенов")
+        print(f"Output: ~{out:,.0f} токенов")
+        print(f"Цена без кэша:    ~${cost:.2f}")
+        print(f"Цена с кэшем in:  ~${cost_cached:.2f} (cached input $0.50/1M)")
+        return
+
     if args.limit:
         todo = todo[: args.limit]
     if not todo:
@@ -178,14 +238,16 @@ def main():
     glossary = GLOSSARY.get(args.lang, {})
     gloss_lines = "\n".join(f'   "{k}" = "{v}"' for k, v in glossary.items())
     system = SYSTEM_TEMPLATE.format(lang=args.lang, glossary=gloss_lines)
+    if args.cache_pad:
+        system += CACHE_PAD
 
     print(f"Перевожу {len(todo)} сегментов в {args.po} "
           f"(модель: {args.model})")
     total_tokens = 0
     done = 0
 
-    for i in range(0, len(todo), BATCH_SIZE):
-        batch = todo[i : i + BATCH_SIZE]
+    for i in range(0, len(todo), args.batch_size):
+        batch = todo[i : i + args.batch_size]
         for attempt in range(3):
             try:
                 results, usage = translate_batch(
@@ -209,7 +271,7 @@ def main():
                 print(f"  пропуск (плейсхолдеры не сошлись): "
                       f"{entry.msgid[:60]}...", file=sys.stderr)
         po.save()
-        print(f"  {min(i + BATCH_SIZE, len(todo))}/{len(todo)} "
+        print(f"  {min(i + args.batch_size, len(todo))}/{len(todo)} "
               f"сегментов (~{total_tokens} токенов)")
 
     print(f"Готово: переведено {done}/{len(todo)} сегментов, "

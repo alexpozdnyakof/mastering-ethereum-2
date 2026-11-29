@@ -25,8 +25,22 @@ import os
 import re
 import sys
 import time
+from pathlib import Path
 
 import polib
+
+
+def load_dotenv():
+    """Подхватывает .env рядом с репо, не перезаписывая существующие env."""
+    env_file = Path(__file__).resolve().parent.parent / ".env"
+    if not env_file.exists():
+        return
+    for line in env_file.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 GLOSSARY = {
     "Russian": {
@@ -129,6 +143,7 @@ def translate_batch(client_args, system, segments, lang_name):
 
 
 def main():
+    load_dotenv()
     ap = argparse.ArgumentParser()
     ap.add_argument("--po", required=True, help="PO-файл для перевода")
     ap.add_argument("--lang", required=True, help='Язык, напр. "Russian"')

@@ -38,6 +38,8 @@ def main():
     for lang in langs:
         for html in lang.rglob("*.html"):
             route = html.relative_to(lang)
+            if route.name == "404.html":
+                continue
             pages.setdefault(route, {})[lang.name] = f"{HOST}/{lang.name}/{route}"
 
     urlset = ET.Element(f"{{{NS}}}urlset")

@@ -1,72 +1,95 @@
 # Mastering Ethereum: 2nd Edition — Multilingual Edition
 
-Онлайн-версия книги **Mastering Ethereum, 2nd Edition** на нескольких языках.
-Собирается из исходников [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
-(mdBook + gettext) и публикуется на GitHub Pages:
+Free online edition of **Mastering Ethereum, 2nd Edition** in 10 languages.
+Built from the sources of [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
+(mdBook + gettext) and published on GitHub Pages:
 
 **[alexpozdnyakof.github.io/mastering-ethereum-2](https://alexpozdnyakof.github.io/mastering-ethereum-2)**
 
-| Язык | Код | Волна | Статус |
+| Language | Code | Wave | Status |
 |---|---|---|---|
-| 🇷🇺 Русский | `ru` | 1 | в работе, публикуется |
-| 🇪🇸 Испанский | `es` | 1 | PO создан |
-| 🇧🇷 Португальский | `pt` | 1 | PO создан |
-| 🇻🇳 Вьетнамский | `vi` | 1 | PO создан |
-| 🇹🇷 Турецкий | `tr` | 1 | PO создан |
-| 🇯🇵 Японский | `ja` | 2 | PO создан |
-| 🇰🇷 Корейский | `ko` | 2 | PO создан |
-| 🇮🇩 Индонезийский | `id` | 2 | PO создан |
-| 🇹🇭 Тайский | `th` | 2 | PO создан |
-| 🇨🇳 Китайский | `zh` | 3 | PO создан (нужны зеркала за GFW) |
+| 🇷🇺 Russian | `ru` | 1 | published |
+| 🇪🇸 Spanish | `es` | 1 | published |
+| 🇧🇷 Portuguese | `pt` | 1 | published |
+| 🇻🇳 Vietnamese | `vi` | 1 | translating |
+| 🇹🇷 Turkish | `tr` | 1 | translating |
+| 🇯🇵 Japanese | `ja` | 2 | planned |
+| 🇰🇷 Korean | `ko` | 2 | planned |
+| 🇮🇩 Indonesian | `id` | 2 | planned |
+| 🇹🇭 Thai | `th` | 2 | planned |
+| 🇨🇳 Chinese | `zh` | 3 | planned (needs mirrors beyond GFW) |
 
-Язык публикуется на сайте при заполненности PO ≥10% (проверка в CI).
+A language is published once its catalog is ≥10% translated (enforced in CI).
 
-Английский текст остаётся в репозитории: из него генерируется
-каталог переводов (`po/messages.pot`) и с ним синхронизируется апстрим.
+Readme in your language:
+[Русский](README.ru.md) ·
+[Español](README.es.md) ·
+[Português](README.pt.md) ·
+[Tiếng Việt](README.vi.md) ·
+[Türkçe](README.tr.md) ·
+[日本語](README.ja.md) ·
+[한국어](README.ko.md) ·
+[Bahasa Indonesia](README.id.md) ·
+[ไทย](README.th.md) ·
+[中文](README.zh.md)
 
-## Authors / Авторы
+## About the translation
+
+The book is translated by a **custom translation agent** powered by the
+**Grok-4.6** model (two-pass pipeline: bulk translation on `low` reasoning
+effort, code-heavy segments re-translated on `medium`). Translation catalogs
+live in `po/*.po`, so fixing a sentence is a one-line pull request.
+
+Found a mistake? **Please send a pull request** — the fastest way to improve
+the book for everyone.
+
+Was the translation useful? Support the author with a crypto donation —
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+(XMR, BTC, ETH/USDC on all EVM networks, USDT-TRC20, SOL, TON).
+
+## Authors
 
 - [Andreas M. Antonopoulos](https://github.com/aantonop)
-- [Gavin Wood](https://github.com/gavovyork)
+- [Gavin Wood](https://github.com/gavofyork)
 - [Carlo Parisi](https://github.com/ManInBlackie)
 - [Alessandro Mazza](https://github.com/alessandromazza98)
 - [Niccolò Pozzolini](https://github.com/choco-cupcake)
 
-## Как устроен перевод
+## Pipeline
 
-1. Текст книги из `src/` извлекается в gettext-каталоги `po/*.po`
-   (утилита `mdbook-xgettext` из [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers)).
-2. Непереведённые сегменты переводятся LLM: `scripts/translate.py`
-   (OpenAI-совместимый API, ключ — в переменной окружения `OPENAI_API_KEY`;
-   зависимость: `python3 -m venv .venv && .venv/bin/pip install polib`).
-3. Сборка подставляет переводы на лету:
-   `MDBOOK_PREPROCESSOR__GETTEXT__PO_FILE=po/ru.po mdbook build -d book/ru`.
-4. Обновления оригинала подтягиваются автоматически
-   (`.github/workflows/sync-upstream.yml`), изменившиеся сегменты
-   помечаются `fuzzy` и переводятся повторно только они.
+1. Source text is extracted into gettext catalogs (`po/messages.pot`) with
+   `mdbook-xgettext` from [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers).
+2. Untranslated segments are translated by an LLM:
+   `scripts/translate.py` (OpenAI-compatible API; tested with xAI/Grok;
+   also works with OpenRouter, Ollama).
+3. Build substitutes translations on the fly:
+   `MDBOOK_BOOK__LANGUAGE=<lang> mdbook build -d book/<lang>`.
+4. Upstream updates are synced daily
+   (`.github/workflows/sync-upstream.yml`); changed segments are marked
+   `fuzzy` and only the delta gets re-translated.
 
-## Локальная сборка
+## Local build
 
 ```bash
-# версии должны совпадать: mdbook 0.4.40 + i18n-helpers 0.3.5 (--locked)
+# pinned pair: mdbook 0.4.40 + i18n-helpers 0.3.5 (--locked)
 cargo install --version 0.4.40 mdbook
 cargo install --version 0.3.5 --locked mdbook-i18n-helpers
 
-mdbook build -d book/en                       # английская версия
+mdbook build -d book/en                       # English (source)
 MDBOOK_BOOK__LANGUAGE=ru \
-  mdbook build -d book/ru                     # русская версия
+  mdbook build -d book/ru                     # Russian
 ```
 
-Синхронизация с апстримом:
+Sync with upstream:
 
 ```bash
 git fetch upstream
 git merge upstream/develop
 ```
 
-## Поддержать / Donate
+## Donate
 
-[Страница донатов](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 
 ## License
 

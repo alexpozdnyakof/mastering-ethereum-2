@@ -35,25 +35,26 @@ LANGS = {
 }
 DEFAULT = ("Mastering Ethereum, 2nd Edition", "Support the translation")
 
+BANNER_TEXT = {
+    "ru": "Перевод выполнен с помощью Grok-4.6 · Нашли ошибку — присылайте pull request · Перевод полезен? Поддержите автора криптой на токены:",
+    "es": "Traducción realizada con Grok-4.6 · ¿Encontraste un error? Envía un pull request · ¿Te fue útil? Apoya al autor con cripto:",
+    "pt": "Tradução feita com Grok-4.6 · Encontrou um erro? Envie um pull request · Foi útil? Apoie o autor com cripto:",
+    "vi": "Bản dịch thực hiện bằng Grok-4.6 · Phát hiện lỗi? Gửi pull request · Hữu ích? Ủng hộ tác giả bằng tiền mã hóa:",
+    "tr": "Grok-4.6 ile çevrilmiştir · Hata buldunuz mu? Pull request gönderin · Faydalı olduysa yazarı kripto ile destekleyin:",
+    "ja": "Grok-4.6による翻訳 · 誤りを見つけたらpull requestを · 役に立ったら暗号資産で著者を支援:",
+    "ko": "Grok-4.6으로 번역되었습니다 · 오류를 찾으셨나요? pull request를 본내 주세요 · 도움이 되었다면 암호화폐로 후원:",
+    "id": "Diterjemahkan dengan Grok-4.6 · Menemukan kesalahan? Kirim pull request · Bermanfaat? Dukung penulis dengan kripto:",
+    "th": "แปลโดย Grok-4.6 · พบข้อผิดพลาด? ส่ง pull request · มีประโยชน์? สนับสนุนผู้แปลด้วยคริปโต:",
+    "zh": "由 Grok-4.6 翻译 · 发现错误请提交 pull request · 觉得有用？用加密货币支持译者:",
+}
+BANNER_DEFAULT = ("Translated with Grok-4.6 · Found an error? Send a pull request "
+                  "· Was it useful? Support the author with crypto:")
+
 BANNER = """<div style="max-width:800px;margin:3rem auto 2rem;padding:0 1.5rem">
 <div style="border:1px solid #30363d;border-radius:12px;padding:1rem 1.4rem;
-font-size:.9rem;color:#8b949e;text-align:center">
-{book} — {free} · <a href="{host}/donate.html" style="color:#4a9eff">{cta}</a>
+font-size:.85rem;color:#8b949e;text-align:center">
+{text} <a href="{host}/donate.html" style="color:#f778ba;font-weight:600">Donate Page</a>
 </div></div>"""
-
-FREE = {
-    "ru": "открытый перевод, без рекламы",
-    "es": "traducción abierta, sin publicidad",
-    "pt": "tradução aberta, sem anúncios",
-    "vi": "bản dịch mở, không quảng cáo",
-    "tr": "açık çeviri, reklamsız",
-    "ja": "オープンな翻訳、広告なし",
-    "ko": "오픈 번역, 광고 없음",
-    "id": "terjemahan terbuka, tanpa iklan",
-    "th": "การแปลเสรี ไม่มีโฆษณา",
-    "zh": "开放翻译，无广告",
-}
-FREE_DEFAULT = "open translation, no ads"
 
 
 def first_paragraph(text):
@@ -68,7 +69,6 @@ def process(path, lang):
     text = path.read_text(encoding="utf-8")
     url = f"{HOST}/{lang}/{path.name}"
     book, cta = LANGS.get(lang, DEFAULT)
-    free = FREE.get(lang, FREE_DEFAULT)
 
     title_m = re.search(r"<title>(.*?)</title>", text)
     title = html.unescape(title_m.group(1)).strip() if title_m else book
@@ -88,7 +88,8 @@ def process(path, lang):
     )
     text = text.replace("</head>", metas + "</head>", 1)
 
-    banner = BANNER.format(book=book, free=free, cta=cta, host=HOST)
+    banner_text = BANNER_TEXT.get(lang, BANNER_DEFAULT)
+    banner = BANNER.format(text=banner_text, host=HOST)
     text = text.replace("</body>", banner + "\n</body>", 1)
     path.write_text(text, encoding="utf-8")
 

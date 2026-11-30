@@ -1,10 +1,11 @@
 # Mastering Ethereum: 2nd Edition — Multilingual Edition
 
-Free online edition of **Mastering Ethereum, 2nd Edition** in 10 languages.
-Built from the sources of [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
-(mdBook + gettext) and published on GitHub Pages:
+[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
 
-**[alexpozdnyakof.github.io/mastering-ethereum-2](https://alexpozdnyakof.github.io/mastering-ethereum-2)**
+Free online edition of **Mastering Ethereum, 2nd Edition** in 10 languages,
+built from the sources of [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
+(mdBook + gettext) and published on
+**[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**.
 
 | Language | Code | Wave | Status |
 |---|---|---|---|
@@ -21,29 +22,9 @@ Built from the sources of [ethereumbook/ethereumbook](https://github.com/ethereu
 
 A language is published once its catalog is ≥10% translated (enforced in CI).
 
-Readme in your language:
-[Русский](README.ru.md) ·
-[Español](README.es.md) ·
-[Português](README.pt.md) ·
-[Tiếng Việt](README.vi.md) ·
-[Türkçe](README.tr.md) ·
-[日本語](README.ja.md) ·
-[한국어](README.ko.md) ·
-[Bahasa Indonesia](README.id.md) ·
-[ไทย](README.th.md) ·
-[中文](README.zh.md)
-
-## About the translation
-
-The book is translated by a **custom translation agent** powered by the
-**Grok-4.6** model (two-pass pipeline: bulk translation on `low` reasoning
-effort, code-heavy segments re-translated on `medium`). Translation catalogs
-live in `po/*.po`, so fixing a sentence is a one-line pull request.
-
-Found a mistake? **Please send a pull request** — the fastest way to improve
-the book for everyone.
-
-Was the translation useful? Support the author with a crypto donation —
+Found mistakes or inaccuracies in the translation? Please send a pull request.
+The translation is done by a custom agent with a glossary and the **Grok-4.6**
+model. If you like the translation — support the author:
 **[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 (XMR, BTC, ETH/USDC on all EVM networks, USDT-TRC20, SOL, TON).
 

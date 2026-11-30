@@ -29,8 +29,7 @@
   .info { flex: 1; min-width: 0; }
   .coin { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .5rem; }
   .coin h2 { font-size: 1.05rem; margin: 0; }
-  .tag { font-size: .72rem; color: #8b949e; border: 1px solid #30363d;
-         padding: .1rem .45rem; border-radius: 99px; white-space: nowrap; }
+  .plain { font-size: .8rem; color: #8b949e; margin: 0 0 .5rem; }
   .coins { list-style: none; margin: 0 0 .8rem; padding: 0; display: flex;
            flex-wrap: wrap; gap: .4rem; }
   .coins li { font-size: .78rem; color: #a5d6ff; background: #0d1117;
@@ -72,22 +71,22 @@
 
 <script>
 const WALLETS = [
-  { id: "monero", name: "Monero", tag: "private",
+  { id: "monero", name: "Monero", plain: "",
     coins: ["XMR"],
     addr: "46Ct6pCzeD45iuM2ZEjbksHJCRVMX1qG77Rnmm3Nc84VT46yEDRqqRi7LV6M8Uni7gFgs2csfheuo1Mg8VfqfBV32r6tsXZ" },
-  { id: "bitcoin", name: "Bitcoin", tag: "mainnet",
+  { id: "bitcoin", name: "Bitcoin", plain: "",
     coins: ["BTC"],
     addr: "bc1qny33ux7pylv03rqjz6s4hy4x7sagjffx5l9yt6" },
-  { id: "eth", name: "Ethereum / EVM", tag: "one address, all EVM networks",
+  { id: "eth", name: "Ethereum / EVM", plain: "one address, all EVM networks",
     coins: ["ETH", "USDC"],
     addr: "0x5BB39fEAC68D42Cff6Fe45765030E4F59B7ebcd5" },
-  { id: "tron", name: "Tron", tag: "lowest fees for stables",
+  { id: "tron", name: "Tron", plain: "",
     coins: ["TRX", "USDT-TRC20"],
     addr: "TMMhcBnf8vtyUz3TyJiaxY134aXmPoqA1y" },
-  { id: "sol", name: "Solana", tag: "fast & cheap",
+  { id: "sol", name: "Solana", plain: "",
     coins: ["SOL", "USDC-SPL"],
     addr: "iVqcGVzcWskd6WFHYeBA6PjgSkd5sGg5GEkVGBSDPfC" },
-  { id: "ton", name: "TON", tag: "The Open Network",
+  { id: "ton", name: "TON", plain: "",
     coins: ["TON"],
     addr: "UQC4njwcntwyOUW9rh8jdDpzs3uoj4HdZRdJxkbu6TZp4ynT" },
 ];
@@ -99,7 +98,8 @@ for (const w of WALLETS) {
   card.innerHTML = `
     <div class="qr"><img src="./donate-qr/${w.id}.png" alt="QR ${w.name}" loading="lazy"></div>
     <div class="info">
-      <div class="coin"><h2>${w.name}</h2><span class="tag">${w.tag}</span></div>
+      <div class="coin"><h2>${w.name}</h2></div>
+      ${w.plain ? `<p class="plain">${w.plain}</p>` : ""}
       <ul class="coins">${w.coins.map(c => `<li>${c}</li>`).join("")}</ul>
       <p class="addr">${w.addr}</p>
       <button data-addr="${w.addr}">Copy address</button>

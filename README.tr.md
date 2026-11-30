@@ -1,15 +1,80 @@
 # Mastering Ethereum, 2. baskı — çok dilli baskı
 
-**Mastering Ethereum, 2nd Edition** kitabının Türkçe ücretsiz çevrim içi sürümü.
+[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
 
-**[Çevrim içi oku](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/)**
+**Mastering Ethereum, 2nd Edition** kitabının 10 dilde ücretsiz çevrim içi sürümü,
+[ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook) kaynaklarından
+(mdBook + gettext) derlenmiş ve
+**[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)** üzerinde yayımlanmıştır.
 
-Çeviri, **Grok-4.6** modelini kullanan özel bir çeviri ajanı tarafından
-yapılmıştır. Hata mı buldunuz? Lütfen pull request gönderin — çeviri
-katalogları `po/` dizininde, bir cümleyi düzeltmek tek satırlık değişiklik.
+| Dil | Kod | Dalga | Durum |
+|---|---|---|---|
+| 🇷🇺 Rusça | `ru` | 1 | yayımlandı |
+| 🇪🇸 İspanyolca | `es` | 1 | yayımlandı |
+| 🇧🇷 Portekizce | `pt` | 1 | yayımlandı |
+| 🇻🇳 Vietnamca | `vi` | 1 | çevriliyor |
+| 🇹🇷 Türkçe | `tr` | 1 | çevriliyor |
+| 🇯🇵 Japonca | `ja` | 2 | planlandı |
+| 🇰🇷 Korece | `ko` | 2 | planlandı |
+| 🇮🇩 Endonezce | `id` | 2 | planlandı |
+| 🇹🇭 Tayca | `th` | 2 | planlandı |
+| 🇨🇳 Çince | `zh` | 3 | planlandı (GFW dışında ayna gerektirir) |
 
-Çeviri işinize yaradıysa yazarı kripto ile destekleyin —
-**[Buy Me a **Tokens**](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+Bir dil, kataloğu ≥%10 çevrildiğinde yayımlanır (CI denetler).
+
+Çeviride hata veya yanlışlık mı buldunuz? Lütfen pull request gönderin.
+Çeviri, sözlüklü özel bir ajan ve **Grok-4.6** modeli tarafından yapılmıştır.
+Çeviriyi beğendiyseniz — yazarı destekleyin:
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 (XMR, BTC, tüm EVM ağlarında ETH/USDC, USDT-TRC20, SOL, TON).
 
-[English README](README.md)
+## Yazarlar
+
+- [Andreas M. Antonopoulos](https://github.com/aantonop)
+- [Gavin Wood](https://github.com/gavofyork)
+- [Carlo Parisi](https://github.com/ManInBlackie)
+- [Alessandro Mazza](https://github.com/alessandromazza98)
+- [Niccolò Pozzolini](https://github.com/choco-cupcake)
+
+## Pipeline
+
+1. Kaynak metin, [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers)
+   içindeki `mdbook-xgettext` ile gettext kataloglarına (`po/messages.pot`) çıkarılır.
+2. Çevrilmemiş segmentler bir LLM tarafından çevrilir:
+   `scripts/translate.py` (OpenAI uyumlu API; xAI/Grok ile test edilmiştir;
+   OpenRouter, Ollama ile de çalışır).
+3. Derleme çevirileri anında yerleştirir:
+   `MDBOOK_BOOK__LANGUAGE=<lang> mdbook build -d book/<lang>`.
+4. Güncellemeler günlük olarak senkronize edilir
+   (`.github/workflows/sync-upstream.yml`); değişen segmentler `fuzzy`
+   işaretlenir ve yalnızca delta yeniden çevrilir.
+
+## Yerel derleme
+
+```bash
+# sabitlenmiş çift: mdbook 0.4.40 + i18n-helpers 0.3.5 (--locked)
+cargo install --version 0.4.40 mdbook
+cargo install --version 0.3.5 --locked mdbook-i18n-helpers
+
+mdbook build -d book/en                       # İngilizce (kaynak)
+MDBOOK_BOOK__LANGUAGE=ru \
+  mdbook build -d book/ru                     # Rusça
+```
+
+Upstream ile senkronizasyon:
+
+```bash
+git fetch upstream
+git merge upstream/develop
+```
+
+## Bağış
+
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+
+## Lisans
+
+Bu eser Creative Commons lisansı altındadır. Yayımdan sonraki ilk 12 ay boyunca [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution-NonCommercial-NoDerivatives) lisansıyla sunulur. Bu sürenin ardından [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (Attribution-ShareAlike) lisansıyla sunulur.
+
+Bu depodaki çeviriler CC BY-SA 4.0 kapsamında, yukarıda listelenen
+özgün yazarlar atıflanarak dağıtılır.

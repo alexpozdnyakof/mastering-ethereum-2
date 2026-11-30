@@ -1,15 +1,80 @@
 # Menguasai Ethereum, edisi ke-2 — edisi multibahasa
 
-Edisi daring gratis **Mastering Ethereum, 2nd Edition** dalam Bahasa Indonesia.
+[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
 
-**[Baca daring](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/)**
+Edisi daring gratis **Mastering Ethereum, 2nd Edition** dalam 10 bahasa,
+dibangun dari sumber [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
+(mdBook + gettext) dan diterbitkan di
+**[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**.
 
-Terjemahan dikerjakan oleh agen penerjemah khusus dengan model **Grok-4.6**.
-Menemukan kesalahan? Silakan kirim pull request — katalog terjemahan ada
-di `po/`, memperbaiki satu kalimat hanya perlu mengubah satu baris.
+| Bahasa | Kode | Gelombang | Status |
+|---|---|---|---|
+| 🇷🇺 Rusia | `ru` | 1 | diterbitkan |
+| 🇪🇸 Spanyol | `es` | 1 | diterbitkan |
+| 🇧🇷 Portugis | `pt` | 1 | diterbitkan |
+| 🇻🇳 Vietnam | `vi` | 1 | sedang diterjemahkan |
+| 🇹🇷 Turki | `tr` | 1 | sedang diterjemahkan |
+| 🇯🇵 Jepang | `ja` | 2 | direncanakan |
+| 🇰🇷 Korea | `ko` | 2 | direncanakan |
+| 🇮🇩 Indonesia | `id` | 2 | direncanakan |
+| 🇹🇭 Thailand | `th` | 2 | direncanakan |
+| 🇨🇳 Tiongkok | `zh` | 3 | direncanakan (butuh mirror di luar GFW) |
 
-Terjemahan ini bermanfaat? Dukung penulis dengan donasi kripto —
-**[Buy Me a **Tokens**](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+Sebuah bahasa diterbitkan setelah katalognya diterjemahkan ≥10% (diawasi CI).
+
+Menemukan kesalahan atau ketidaktepatan dalam terjemahan? Silakan kirim pull request.
+Terjemahan dikerjakan oleh agen khusus dengan glosarium dan model **Grok-4.6**.
+Jika terjemahan ini bermanfaat — dukung penulis:
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 (XMR, BTC, ETH/USDC di semua jaringan EVM, USDT-TRC20, SOL, TON).
 
-[English README](README.md)
+## Penulis
+
+- [Andreas M. Antonopoulos](https://github.com/aantonop)
+- [Gavin Wood](https://github.com/gavofyork)
+- [Carlo Parisi](https://github.com/ManInBlackie)
+- [Alessandro Mazza](https://github.com/alessandromazza98)
+- [Niccolò Pozzolini](https://github.com/choco-cupcake)
+
+## Pipeline
+
+1. Teks sumber diekstrak ke katalog gettext (`po/messages.pot`) dengan
+   `mdbook-xgettext` dari [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers).
+2. Segmen yang belum diterjemahkan diterjemahkan oleh LLM:
+   `scripts/translate.py` (API kompatibel OpenAI; teruji dengan xAI/Grok;
+   juga bekerja dengan OpenRouter, Ollama).
+3. Build menyisipkan terjemahan secara langsung:
+   `MDBOOK_BOOK__LANGUAGE=<lang> mdbook build -d book/<lang>`.
+4. Pembaruan upstream disinkronkan setiap hari
+   (`.github/workflows/sync-upstream.yml`); segmen yang berubah ditandai
+   `fuzzy` dan hanya delta yang diterjemahkan ulang.
+
+## Build lokal
+
+```bash
+# pasangan versi yang dikunci: mdbook 0.4.40 + i18n-helpers 0.3.5 (--locked)
+cargo install --version 0.4.40 mdbook
+cargo install --version 0.3.5 --locked mdbook-i18n-helpers
+
+mdbook build -d book/en                       # Inggris (sumber)
+MDBOOK_BOOK__LANGUAGE=ru \
+  mdbook build -d book/ru                     # Rusia
+```
+
+Sinkronisasi dengan upstream:
+
+```bash
+git fetch upstream
+git merge upstream/develop
+```
+
+## Donasi
+
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+
+## Lisensi
+
+Karya ini dilisensikan di bawah Creative Commons. Selama 12 bulan pertama setelah penerbitan, karya tersedia di bawah lisensi [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution-NonCommercial-NoDerivatives). Setelah periode itu, karya tersedia di bawah lisensi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (Attribution-ShareAlike).
+
+Terjemahan dalam repositori ini didistribusikan di bawah CC BY-SA 4.0,
+dengan atribusi kepada penulis asli yang tercantum di atas.

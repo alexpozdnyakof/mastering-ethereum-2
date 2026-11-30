@@ -1,15 +1,80 @@
 # Осваиваем Ethereum, 2-е издание — мультиязычное издание
 
-Бесплатная онлайн-версия книги **Mastering Ethereum, 2nd Edition** на русском языке.
+[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
 
-**[Читать онлайн](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/)**
+Бесплатная онлайн-версия книги **Mastering Ethereum, 2nd Edition** на 10 языках,
+собранная из исходников [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
+(mdBook + gettext) и опубликованная на
+**[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**.
 
-Перевод выполнен кастомным агентом перевода на модели **Grok-4.6**.
-Нашли ошибку? Пожалуйста, отправьте pull request — каталоги переводов лежат
-в `po/`, исправить предложение можно одной строкой.
+| Язык | Код | Волна | Статус |
+|---|---|---|---|
+| 🇷🇺 Русский | `ru` | 1 | опубликован |
+| 🇪🇸 Испанский | `es` | 1 | опубликован |
+| 🇧🇷 Португальский | `pt` | 1 | опубликован |
+| 🇻🇳 Вьетнамский | `vi` | 1 | переводится |
+| 🇹🇷 Турецкий | `tr` | 1 | переводится |
+| 🇯🇵 Японский | `ja` | 2 | запланирован |
+| 🇰🇷 Корейский | `ko` | 2 | запланирован |
+| 🇮🇩 Индонезийский | `id` | 2 | запланирован |
+| 🇹🇭 Тайский | `th` | 2 | запланирован |
+| 🇨🇳 Китайский | `zh` | 3 | запланирован (нужны зеркала за GFW) |
 
-Перевод был вам полезен? Поддержите автора донатом в крипто —
-**[Buy Me a **Tokens**](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+Язык публикуется, когда его каталог переведён на ≥10% (контролируется в CI).
+
+Нашли ошибки или неточности в переводе? Пожалуйста, отправьте pull request.
+Перевод выполнен кастомным агентом с глоссарием и моделью **Grok-4.6**.
+Если вам нравится перевод — поддержите автора:
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 (XMR, BTC, ETH/USDC во всех EVM-сетях, USDT-TRC20, SOL, TON).
 
-[English README](README.md)
+## Авторы
+
+- [Andreas M. Antonopoulos](https://github.com/aantonop)
+- [Gavin Wood](https://github.com/gavofyork)
+- [Carlo Parisi](https://github.com/ManInBlackie)
+- [Alessandro Mazza](https://github.com/alessandromazza98)
+- [Niccolò Pozzolini](https://github.com/choco-cupcake)
+
+## Пайплайн
+
+1. Исходный текст извлекается в gettext-каталоги (`po/messages.pot`) через
+   `mdbook-xgettext` из [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers).
+2. Непереведённые сегменты переводит LLM:
+   `scripts/translate.py` (OpenAI-совместимый API; проверено с xAI/Grok;
+   также работает с OpenRouter, Ollama).
+3. Сборка подставляет переводы на лету:
+   `MDBOOK_BOOK__LANGUAGE=<lang> mdbook build -d book/<lang>`.
+4. Обновления апстрима синхронизируются ежедневно
+   (`.github/workflows/sync-upstream.yml`); изменившиеся сегменты помечаются
+   `fuzzy`, и заново переводится только дельта.
+
+## Локальная сборка
+
+```bash
+# закреплённая пара: mdbook 0.4.40 + i18n-helpers 0.3.5 (--locked)
+cargo install --version 0.4.40 mdbook
+cargo install --version 0.3.5 --locked mdbook-i18n-helpers
+
+mdbook build -d book/en                       # английский (исходник)
+MDBOOK_BOOK__LANGUAGE=ru \
+  mdbook build -d book/ru                     # русский
+```
+
+Синхронизация с апстримом:
+
+```bash
+git fetch upstream
+git merge upstream/develop
+```
+
+## Донат
+
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+
+## Лицензия
+
+Эта работа распространяется по лицензии Creative Commons. В первые 12 месяцев после публикации она доступна по лицензии [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution-NonCommercial-NoDerivatives). После этого периода она становится доступной по лицензии [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (Attribution-ShareAlike).
+
+Переводы в этом репозитории распространяются по лицензии CC BY-SA 4.0
+с указанием авторов оригинала, перечисленных выше.

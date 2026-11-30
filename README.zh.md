@@ -1,15 +1,84 @@
 # 《精通以太坊》第2版 — 多语言版
 
-**Mastering Ethereum, 2nd Edition** 中文免费在线版。
+[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
 
-**[在线阅读](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/)**
+**Mastering Ethereum, 2nd Edition** 的 10 语言免费在线版，
+基于 [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook) 的源文件构建
+（mdBook + gettext），发布在
+**[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**。
 
-本书由基于 **Grok-4.6** 模型的自定义翻译代理翻译。
-发现错误？欢迎提交 pull request — 翻译目录位于 `po/`，
-修正一句话只需修改一行。
+| 语言 | 代码 | 批次 | 状态 |
+|---|---|---|---|
+| 🇷🇺 俄语 | `ru` | 1 | 已发布 |
+| 🇪🇸 西班牙语 | `es` | 1 | 已发布 |
+| 🇧🇷 葡萄牙语 | `pt` | 1 | 已发布 |
+| 🇻🇳 越南语 | `vi` | 1 | 翻译中 |
+| 🇹🇷 土耳其语 | `tr` | 1 | 翻译中 |
+| 🇯🇵 日语 | `ja` | 2 | 计划中 |
+| 🇰🇷 韩语 | `ko` | 2 | 计划中 |
+| 🇮🇩 印尼语 | `id` | 2 | 计划中 |
+| 🇹🇭 泰语 | `th` | 2 | 计划中 |
+| 🇨🇳 中文 | `zh` | 3 | 计划中（需要 GFW 之外的镜像） |
 
-这个翻译对您有帮助吗？请用加密货币支持译者 —
-**[Buy Me a **Tokens**](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
-(XMR、BTC、所有 EVM 网络上的 ETH/USDC、USDT-TRC20、SOL、TON)。
+目录翻译达到 ≥10% 后，该语言即发布（由 CI 强制执行）。
 
-[English README](README.md)
+发现翻译错误或不当之处？请提交 pull request。
+翻译由带术语表的自定义代理和 **Grok-4.6** 模型完成。
+喜欢这个翻译？请用加密货币支持译者：
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+（XMR、BTC、所有 EVM 网络上的 ETH/USDC、USDT-TRC20、SOL、TON）。
+
+## 作者
+
+- [Andreas M. Antonopoulos](https://github.com/aantonop)
+- [Gavin Wood](https://github.com/gavofyork)
+- [Carlo Parisi](https://github.com/ManInBlackie)
+- [Alessandro Mazza](https://github.com/alessandromazza98)
+- [Niccolò Pozzolini](https://github.com/choco-cupcake)
+
+## 流水线
+
+1. 源文本通过 [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers) 的
+   `mdbook-xgettext` 提取为 gettext 目录（`po/messages.pot`）。
+2. 未翻译的段落由 LLM 翻译：
+   `scripts/translate.py`（OpenAI 兼容 API；已在 xAI/Grok 上验证；
+   也适用于 OpenRouter、Ollama）。
+3. 构建时实时替换翻译：
+   `MDBOOK_BOOK__LANGUAGE=<lang> mdbook build -d book/<lang>`。
+4. 上游更新每日同步
+   （`.github/workflows/sync-upstream.yml`）；变更的段落标记为 `fuzzy`，
+   仅重新翻译差异部分。
+
+## 本地构建
+
+```bash
+# 锁定的版本组合：mdbook 0.4.40 + i18n-helpers 0.3.5 (--locked)
+cargo install --version 0.4.40 mdbook
+cargo install --version 0.3.5 --locked mdbook-i18n-helpers
+
+mdbook build -d book/en                       # 英语（原文）
+MDBOOK_BOOK__LANGUAGE=ru \
+  mdbook build -d book/ru                     # 俄语
+```
+
+与上游同步：
+
+```bash
+git fetch upstream
+git merge upstream/develop
+```
+
+## 捐赠
+
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+
+## 许可
+
+本作品采用知识共享许可。在出版后的前 12 个月内，采用
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+（署名-非商业性使用-禁止演绎）许可；此后转为
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+（署名-相同方式共享）许可。
+
+本仓库中的翻译采用 CC BY-SA 4.0 许可发布，
+并署名上述原作者。

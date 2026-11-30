@@ -9,11 +9,11 @@
 
 | 언어 | 코드 | 웨이브 | 상태 |
 |---|---|---|---|
-| 🇷🇺 러시아어 | `ru` | 1 | 게시됨 |
-| 🇪🇸 스페인어 | `es` | 1 | 게시됨 |
-| 🇧🇷 포르투갈어 | `pt` | 1 | 게시됨 |
-| 🇻🇳 베트남어 | `vi` | 1 | 번역 중 |
-| 🇹🇷 튀르키예어 | `tr` | 1 | 번역 중 |
+| [🇷🇺 러시아어](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | 게시됨 |
+| [🇪🇸 스페인어](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | 게시됨 |
+| [🇧🇷 포르투갈어](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | 게시됨 |
+| [🇻🇳 베트남어](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | 번역 중 |
+| [🇹🇷 튀르키예어](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | 번역 중 |
 | 🇯🇵 일본어 | `ja` | 2 | 예정 |
 | 🇰🇷 한국어 | `ko` | 2 | 예정 |
 | 🇮🇩 인도네시아어 | `id` | 2 | 예정 |

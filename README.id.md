@@ -9,11 +9,11 @@ dibangun dari sumber [ethereumbook/ethereumbook](https://github.com/ethereumbook
 
 | Bahasa | Kode | Gelombang | Status |
 |---|---|---|---|
-| 🇷🇺 Rusia | `ru` | 1 | diterbitkan |
-| 🇪🇸 Spanyol | `es` | 1 | diterbitkan |
-| 🇧🇷 Portugis | `pt` | 1 | diterbitkan |
-| 🇻🇳 Vietnam | `vi` | 1 | sedang diterjemahkan |
-| 🇹🇷 Turki | `tr` | 1 | sedang diterjemahkan |
+| [🇷🇺 Rusia](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | diterbitkan |
+| [🇪🇸 Spanyol](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | diterbitkan |
+| [🇧🇷 Portugis](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | diterbitkan |
+| [🇻🇳 Vietnam](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | sedang diterjemahkan |
+| [🇹🇷 Turki](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | sedang diterjemahkan |
 | 🇯🇵 Jepang | `ja` | 2 | direncanakan |
 | 🇰🇷 Korea | `ko` | 2 | direncanakan |
 | 🇮🇩 Indonesia | `id` | 2 | direncanakan |

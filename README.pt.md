@@ -9,11 +9,11 @@ construída a partir das fontes de [ethereumbook/ethereumbook](https://github.co
 
 | Idioma | Código | Onda | Status |
 |---|---|---|---|
-| 🇷🇺 Russo | `ru` | 1 | publicado |
-| 🇪🇸 Espanhol | `es` | 1 | publicado |
-| 🇧🇷 Português | `pt` | 1 | publicado |
-| 🇻🇳 Vietnamita | `vi` | 1 | traduzindo |
-| 🇹🇷 Turco | `tr` | 1 | traduzindo |
+| [🇷🇺 Russo](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | publicado |
+| [🇪🇸 Espanhol](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | publicado |
+| [🇧🇷 Português](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | publicado |
+| [🇻🇳 Vietnamita](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | traduzindo |
+| [🇹🇷 Turco](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | traduzindo |
 | 🇯🇵 Japonês | `ja` | 2 | planejado |
 | 🇰🇷 Coreano | `ko` | 2 | planejado |
 | 🇮🇩 Indonésio | `id` | 2 | planejado |

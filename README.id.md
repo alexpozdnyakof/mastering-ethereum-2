@@ -14,10 +14,10 @@ dibangun dari sumber [ethereumbook/ethereumbook](https://github.com/ethereumbook
 | [🇧🇷 Portugis](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | diterbitkan |
 | [🇻🇳 Vietnam](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | diterbitkan |
 | [🇹🇷 Turki](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | diterbitkan |
-| 🇯🇵 Jepang | `ja` | 2 | direncanakan |
-| 🇰🇷 Korea | `ko` | 2 | direncanakan |
-| 🇮🇩 Indonesia | `id` | 2 | direncanakan |
-| 🇹🇭 Thailand | `th` | 2 | direncanakan |
+| 🇯🇵 Jepang | `ja` | 2 | diterbitkan |
+| 🇰🇷 Korea | `ko` | 2 | diterbitkan |
+| 🇮🇩 Indonesia | `id` | 2 | diterbitkan |
+| 🇹🇭 Thailand | `th` | 2 | diterbitkan |
 | 🇨🇳 Tiongkok | `zh` | 3 | direncanakan (butuh mirror di luar GFW) |
 
 Sebuah bahasa diterbitkan setelah katalognya diterjemahkan ≥10% (diawasi CI).

@@ -14,10 +14,10 @@ built from the sources of [ethereumbook/ethereumbook](https://github.com/ethereu
 | [🇧🇷 Portuguese](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | published |
 | [🇻🇳 Vietnamese](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | published |
 | [🇹🇷 Turkish](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | published |
-| 🇯🇵 Japanese | `ja` | 2 | planned |
-| 🇰🇷 Korean | `ko` | 2 | planned |
-| 🇮🇩 Indonesian | `id` | 2 | planned |
-| 🇹🇭 Thai | `th` | 2 | planned |
+| 🇯🇵 Japanese | `ja` | 2 | published |
+| 🇰🇷 Korean | `ko` | 2 | published |
+| 🇮🇩 Indonesian | `id` | 2 | published |
+| 🇹🇭 Thai | `th` | 2 | published |
 | 🇨🇳 Chinese | `zh` | 3 | planned (needs mirrors beyond GFW) |
 
 A language is published once its catalog is ≥10% translated (enforced in CI).

@@ -14,10 +14,10 @@
 | [🇧🇷 Portekizce](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | yayımlandı |
 | [🇻🇳 Vietnamca](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | yayında |
 | [🇹🇷 Türkçe](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | yayında |
-| 🇯🇵 Japonca | `ja` | 2 | planlandı |
-| 🇰🇷 Korece | `ko` | 2 | planlandı |
-| 🇮🇩 Endonezce | `id` | 2 | planlandı |
-| 🇹🇭 Tayca | `th` | 2 | planlandı |
+| 🇯🇵 Japonca | `ja` | 2 | yayında |
+| 🇰🇷 Korece | `ko` | 2 | yayında |
+| 🇮🇩 Endonezce | `id` | 2 | yayında |
+| 🇹🇭 Tayca | `th` | 2 | yayında |
 | 🇨🇳 Çince | `zh` | 3 | planlandı (GFW dışında ayna gerektirir) |
 
 Bir dil, kataloğu ≥%10 çevrildiğinde yayımlanır (CI denetler).

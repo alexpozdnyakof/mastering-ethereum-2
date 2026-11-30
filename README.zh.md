@@ -14,10 +14,10 @@
 | [🇧🇷 葡萄牙语](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | 已发布 |
 | [🇻🇳 越南语](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | 已发布 |
 | [🇹🇷 土耳其语](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | 已发布 |
-| 🇯🇵 日语 | `ja` | 2 | 计划中 |
-| 🇰🇷 韩语 | `ko` | 2 | 计划中 |
-| 🇮🇩 印尼语 | `id` | 2 | 计划中 |
-| 🇹🇭 泰语 | `th` | 2 | 计划中 |
+| 🇯🇵 日语 | `ja` | 2 | 已发布 |
+| 🇰🇷 韩语 | `ko` | 2 | 已发布 |
+| 🇮🇩 印尼语 | `id` | 2 | 已发布 |
+| 🇹🇭 泰语 | `th` | 2 | 已发布 |
 | 🇨🇳 中文 | `zh` | 3 | 计划中（需要 GFW 之外的镜像） |
 
 目录翻译达到 ≥10% 后，该语言即发布（由 CI 强制执行）。

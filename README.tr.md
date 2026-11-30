@@ -9,11 +9,11 @@
 
 | Dil | Kod | Dalga | Durum |
 |---|---|---|---|
-| 🇷🇺 Rusça | `ru` | 1 | yayımlandı |
-| 🇪🇸 İspanyolca | `es` | 1 | yayımlandı |
-| 🇧🇷 Portekizce | `pt` | 1 | yayımlandı |
-| 🇻🇳 Vietnamca | `vi` | 1 | çevriliyor |
-| 🇹🇷 Türkçe | `tr` | 1 | çevriliyor |
+| [🇷🇺 Rusça](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | yayımlandı |
+| [🇪🇸 İspanyolca](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | yayımlandı |
+| [🇧🇷 Portekizce](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | yayımlandı |
+| [🇻🇳 Vietnamca](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | çevriliyor |
+| [🇹🇷 Türkçe](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | çevriliyor |
 | 🇯🇵 Japonca | `ja` | 2 | planlandı |
 | 🇰🇷 Korece | `ko` | 2 | planlandı |
 | 🇮🇩 Endonezce | `id` | 2 | planlandı |

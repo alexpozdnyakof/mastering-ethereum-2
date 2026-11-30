@@ -9,11 +9,11 @@ built from the sources of [ethereumbook/ethereumbook](https://github.com/ethereu
 
 | Language | Code | Wave | Status |
 |---|---|---|---|
-| 🇷🇺 Russian | `ru` | 1 | published |
-| 🇪🇸 Spanish | `es` | 1 | published |
-| 🇧🇷 Portuguese | `pt` | 1 | published |
-| 🇻🇳 Vietnamese | `vi` | 1 | translating |
-| 🇹🇷 Turkish | `tr` | 1 | translating |
+| [🇷🇺 Russian](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | published |
+| [🇪🇸 Spanish](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | published |
+| [🇧🇷 Portuguese](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | published |
+| [🇻🇳 Vietnamese](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | translating |
+| [🇹🇷 Turkish](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | translating |
 | 🇯🇵 Japanese | `ja` | 2 | planned |
 | 🇰🇷 Korean | `ko` | 2 | planned |
 | 🇮🇩 Indonesian | `id` | 2 | planned |

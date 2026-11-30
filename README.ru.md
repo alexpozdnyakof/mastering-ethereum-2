@@ -9,11 +9,11 @@
 
 | Язык | Код | Волна | Статус |
 |---|---|---|---|
-| 🇷🇺 Русский | `ru` | 1 | опубликован |
-| 🇪🇸 Испанский | `es` | 1 | опубликован |
-| 🇧🇷 Португальский | `pt` | 1 | опубликован |
-| 🇻🇳 Вьетнамский | `vi` | 1 | переводится |
-| 🇹🇷 Турецкий | `tr` | 1 | переводится |
+| [🇷🇺 Русский](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | опубликован |
+| [🇪🇸 Испанский](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | опубликован |
+| [🇧🇷 Португальский](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | опубликован |
+| [🇻🇳 Вьетнамский](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | переводится |
+| [🇹🇷 Турецкий](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | переводится |
 | 🇯🇵 Японский | `ja` | 2 | запланирован |
 | 🇰🇷 Корейский | `ko` | 2 | запланирован |
 | 🇮🇩 Индонезийский | `id` | 2 | запланирован |

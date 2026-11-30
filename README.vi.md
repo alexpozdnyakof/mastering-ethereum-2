@@ -12,8 +12,8 @@ Bản trực tuyến miễn phí của **Mastering Ethereum, 2nd Edition** bằn
 | [🇷🇺 Tiếng Nga](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | đã xuất bản |
 | [🇪🇸 Tiếng Tây Ban Nha](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | đã xuất bản |
 | [🇧🇷 Tiếng Bồ Đào Nha](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | đã xuất bản |
-| [🇻🇳 Tiếng Việt](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | đang dịch |
-| [🇹🇷 Tiếng Thổ Nhĩ Kỳ](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | đang dịch |
+| [🇻🇳 Tiếng Việt](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | đã xuất bản |
+| [🇹🇷 Tiếng Thổ Nhĩ Kỳ](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | đã xuất bản |
 | 🇯🇵 Tiếng Nhật | `ja` | 2 | đã lên kế hoạch |
 | 🇰🇷 Tiếng Hàn | `ko` | 2 | đã lên kế hoạch |
 | 🇮🇩 Tiếng Indonesia | `id` | 2 | đã lên kế hoạch |

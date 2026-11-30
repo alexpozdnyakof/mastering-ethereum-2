@@ -12,8 +12,8 @@ construida a partir de las fuentes de [ethereumbook/ethereumbook](https://github
 | [🇷🇺 Ruso](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | publicado |
 | [🇪🇸 Español](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | publicado |
 | [🇧🇷 Portugués](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | publicado |
-| [🇻🇳 Vietnamita](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | traduciendo |
-| [🇹🇷 Turco](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | traduciendo |
+| [🇻🇳 Vietnamita](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | publicado |
+| [🇹🇷 Turco](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | publicado |
 | 🇯🇵 Japonés | `ja` | 2 | planeado |
 | 🇰🇷 Coreano | `ko` | 2 | planeado |
 | 🇮🇩 Indonesio | `id` | 2 | planeado |

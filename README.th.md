@@ -12,8 +12,8 @@
 | [🇷🇺 รัสเซีย](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | เผยแพร่แล้ว |
 | [🇪🇸 สเปน](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | เผยแพร่แล้ว |
 | [🇧🇷 โปรตุเกส](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | เผยแพร่แล้ว |
-| [🇻🇳 เวียดนาม](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | กำลังแปล |
-| [🇹🇷 ตุรกี](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | กำลังแปล |
+| [🇻🇳 เวียดนาม](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | เผยแพร่แล้ว |
+| [🇹🇷 ตุรกี](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | เผยแพร่แล้ว |
 | 🇯🇵 ญี่ปุ่น | `ja` | 2 | วางแผน |
 | 🇰🇷 เกาหลี | `ko` | 2 | วางแผน |
 | 🇮🇩 อินโดนีเซีย | `id` | 2 | วางแผน |

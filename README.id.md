@@ -12,8 +12,8 @@ dibangun dari sumber [ethereumbook/ethereumbook](https://github.com/ethereumbook
 | [🇷🇺 Rusia](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | diterbitkan |
 | [🇪🇸 Spanyol](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | diterbitkan |
 | [🇧🇷 Portugis](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | diterbitkan |
-| [🇻🇳 Vietnam](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | sedang diterjemahkan |
-| [🇹🇷 Turki](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | sedang diterjemahkan |
+| [🇻🇳 Vietnam](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | diterbitkan |
+| [🇹🇷 Turki](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | diterbitkan |
 | 🇯🇵 Jepang | `ja` | 2 | direncanakan |
 | 🇰🇷 Korea | `ko` | 2 | direncanakan |
 | 🇮🇩 Indonesia | `id` | 2 | direncanakan |

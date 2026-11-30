@@ -12,8 +12,8 @@
 | [🇷🇺 俄语](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | 已发布 |
 | [🇪🇸 西班牙语](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | 已发布 |
 | [🇧🇷 葡萄牙语](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | 已发布 |
-| [🇻🇳 越南语](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | 翻译中 |
-| [🇹🇷 土耳其语](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | 翻译中 |
+| [🇻🇳 越南语](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | 已发布 |
+| [🇹🇷 土耳其语](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | 已发布 |
 | 🇯🇵 日语 | `ja` | 2 | 计划中 |
 | 🇰🇷 韩语 | `ko` | 2 | 计划中 |
 | 🇮🇩 印尼语 | `id` | 2 | 计划中 |

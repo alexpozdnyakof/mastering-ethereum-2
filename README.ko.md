@@ -1,15 +1,79 @@
 # 마스터링 이더리움, 2판 — 다국어판
 
-**Mastering Ethereum, 2nd Edition**의 한국어 무료 온라인판.
+[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
 
-**[온라인으로 읽기](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/)**
+**Mastering Ethereum, 2nd Edition**의 10개 언어 묣요 온라인판.
+[ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook) 소스에서
+(mdBook + gettext) 빌드되어
+**[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**에 게시되었습니다.
 
-번역은 **Grok-4.6** 모델을 사용한 맞춤 번역 에이전트가 수행했습니다.
-오류를 찾으셨나요? pull request를 본내 주세요 — 번역 카탈로그는
-`po/`에 있으며, 문장 하나를 고치는 것은 한 줄 변경입니다.
+| 언어 | 코드 | 웨이브 | 상태 |
+|---|---|---|---|
+| 🇷🇺 러시아어 | `ru` | 1 | 게시됨 |
+| 🇪🇸 스페인어 | `es` | 1 | 게시됨 |
+| 🇧🇷 포르투갈어 | `pt` | 1 | 게시됨 |
+| 🇻🇳 베트남어 | `vi` | 1 | 번역 중 |
+| 🇹🇷 튀르키예어 | `tr` | 1 | 번역 중 |
+| 🇯🇵 일본어 | `ja` | 2 | 예정 |
+| 🇰🇷 한국어 | `ko` | 2 | 예정 |
+| 🇮🇩 인도네시아어 | `id` | 2 | 예정 |
+| 🇹🇭 태국어 | `th` | 2 | 예정 |
+| 🇨🇳 중국어 | `zh` | 3 | 예정 (GFW 밖 미러 필요) |
 
-번역이 도움이 되었다면 암호화폐로 후원해 주세요 —
-**[Buy Me a **Tokens**](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+카탈로그가 10% 이상 번역되면 해당 언어가 게시됩니다 (CI가 강제).
+
+번역에서 오류나 부정확한 부분을 찾으셨나요? pull request를 본내 주세요.
+번역은 용어집을 갖춘 커스텀 에이전트와 **Grok-4.6** 모델로 수행되었습니다.
+번역이 마음에 든다면 — 저자를 후원해 주세요:
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 (XMR, BTC, 모든 EVM 네트워크의 ETH/USDC, USDT-TRC20, SOL, TON).
 
-[English README](README.md)
+## 저자
+
+- [Andreas M. Antonopoulos](https://github.com/aantonop)
+- [Gavin Wood](https://github.com/gavofyork)
+- [Carlo Parisi](https://github.com/ManInBlackie)
+- [Alessandro Mazza](https://github.com/alessandromazza98)
+- [Niccolò Pozzolini](https://github.com/choco-cupcake)
+
+## 파이프라인
+
+1. 소스 텍스트는 [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers)의
+   `mdbook-xgettext`로 gettext 카탈로그(`po/messages.pot`)에 추출됩니다.
+2. 미번역 세그먼트는 LLM이 번역합니다:
+   `scripts/translate.py` (OpenAI 호환 API; xAI/Grok로 검증;
+   OpenRouter, Ollama에서도 동작).
+3. 빌드 시 번역이 즉시 삽입됩니다:
+   `MDBOOK_BOOK__LANGUAGE=<lang> mdbook build -d book/<lang>`.
+4. 업스트림 업데이트는 매일 동기화됩니다
+   (`.github/workflows/sync-upstream.yml`); 변경된 세그먼트는 `fuzzy`로
+   표시되고 델타만 다시 번역됩니다.
+
+## 로컬 빌드
+
+```bash
+# 고정된 조합: mdbook 0.4.40 + i18n-helpers 0.3.5 (--locked)
+cargo install --version 0.4.40 mdbook
+cargo install --version 0.3.5 --locked mdbook-i18n-helpers
+
+mdbook build -d book/en                       # 영어 (소스)
+MDBOOK_BOOK__LANGUAGE=ru \
+  mdbook build -d book/ru                     # 러시아어
+```
+
+업스트림과 동기화:
+
+```bash
+git fetch upstream
+git merge upstream/develop
+```
+
+## 후원
+
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+
+## 라이선스
+
+이 작품은 Creative Commons 라이선스 하에 제공됩니다. 출판 후 처음 12개월 동안 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution-NonCommercial-NoDerivatives) 라이선스로 제공되며, 그 기간이 지나면 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (Attribution-ShareAlike) 라이선스로 제공됩니다.
+
+이 리포지토리의 번역은 CC BY-SA 4.0에 따라 위에 나염된 원저자를 명시하여 배포됩니다.

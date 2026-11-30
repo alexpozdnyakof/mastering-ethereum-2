@@ -1,15 +1,80 @@
 # Dominando Ethereum, 2.ª edición — edición multilingüe
 
-Edición en línea gratuita de **Mastering Ethereum, 2nd Edition** en español.
+[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
 
-**[Leer en línea](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/)**
+Edición en línea gratuita de **Mastering Ethereum, 2nd Edition** en 10 idiomas,
+construida a partir de las fuentes de [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
+(mdBook + gettext) y publicada en
+**[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**.
 
-La traducción fue realizada por un agente de traducción personalizado con el
-modelo **Grok-4.6**. ¿Encontraste un error? Por favor, envía un pull request —
-los catálogos de traducción están en `po/`, corregir una frase es un cambio de una línea.
+| Idioma | Código | Oleada | Estado |
+|---|---|---|---|
+| 🇷🇺 Ruso | `ru` | 1 | publicado |
+| 🇪🇸 Español | `es` | 1 | publicado |
+| 🇧🇷 Portugués | `pt` | 1 | publicado |
+| 🇻🇳 Vietnamita | `vi` | 1 | traduciendo |
+| 🇹🇷 Turco | `tr` | 1 | traduciendo |
+| 🇯🇵 Japonés | `ja` | 2 | planeado |
+| 🇰🇷 Coreano | `ko` | 2 | planeado |
+| 🇮🇩 Indonesio | `id` | 2 | planeado |
+| 🇹🇭 Tailandés | `th` | 2 | planeado |
+| 🇨🇳 Chino | `zh` | 3 | planeado (requiere espejos fuera del GFW) |
 
-¿Te fue útil la traducción? Apoya al autor con una donación en cripto —
-**[Buy Me a **Tokens**](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+Un idioma se publica cuando su catálogo está traducido al ≥10% (controlado en CI).
+
+¿Encontraste errores o imprecisiones en la traducción? Por favor, envía un pull request.
+La traducción está hecha por un agente personalizado con glosario y el modelo
+**Grok-4.6**. Si te gusta la traducción — apoya al autor:
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 (XMR, BTC, ETH/USDC en todas las redes EVM, USDT-TRC20, SOL, TON).
 
-[English README](README.md)
+## Autores
+
+- [Andreas M. Antonopoulos](https://github.com/aantonop)
+- [Gavin Wood](https://github.com/gavofyork)
+- [Carlo Parisi](https://github.com/ManInBlackie)
+- [Alessandro Mazza](https://github.com/alessandromazza98)
+- [Niccolò Pozzolini](https://github.com/choco-cupcake)
+
+## Pipeline
+
+1. El texto fuente se extrae a catálogos gettext (`po/messages.pot`) con
+   `mdbook-xgettext` de [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers).
+2. Los segmentos sin traducir los traduce un LLM:
+   `scripts/translate.py` (API compatible con OpenAI; probado con xAI/Grok;
+   también funciona con OpenRouter, Ollama).
+3. La compilación sustituye las traducciones al vuelo:
+   `MDBOOK_BOOK__LANGUAGE=<lang> mdbook build -d book/<lang>`.
+4. Las actualizaciones del upstream se sincronizan a diario
+   (`.github/workflows/sync-upstream.yml`); los segmentos modificados se
+   marcan como `fuzzy` y solo se retraduce el delta.
+
+## Compilación local
+
+```bash
+# pareja fijada: mdbook 0.4.40 + i18n-helpers 0.3.5 (--locked)
+cargo install --version 0.4.40 mdbook
+cargo install --version 0.3.5 --locked mdbook-i18n-helpers
+
+mdbook build -d book/en                       # inglés (fuente)
+MDBOOK_BOOK__LANGUAGE=ru \
+  mdbook build -d book/ru                     # ruso
+```
+
+Sincronización con upstream:
+
+```bash
+git fetch upstream
+git merge upstream/develop
+```
+
+## Donaciones
+
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+
+## Licencia
+
+Esta obra se distribuye bajo Creative Commons. Durante los primeros 12 meses después de la publicación está disponible bajo la licencia [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution-NonCommercial-NoDerivatives). Después de ese período pasa a estar disponible bajo la licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (Attribution-ShareAlike).
+
+Las traducciones de este repositorio se distribuyen bajo CC BY-SA 4.0,
+atribuyendo a los autores originales enumerados arriba.

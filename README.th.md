@@ -1,15 +1,80 @@
 # Mastering Ethereum ฉบับที่ 2 — ฉบับหลายภาษา
 
-**Mastering Ethereum, 2nd Edition** ฉบับแปดไทยออนไลน์ฟรี
+[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
 
-**[อ่านออนไลน์](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/)**
+**Mastering Ethereum, 2nd Edition** ฉบับออนไลน์ฟรีใน 10 ภาษา
+สร้างจากซอร์สของ [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
+(mdBook + gettext) และเผยแพร่บน
+**[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**
 
-แปลโดยตัวแปลกำหนดเองที่ใช้โมเดล **Grok-4.6**
-พบข้อผิดพลาด? กรุณาส่ง pull request — แคตตาล็อกการแปลอยู่ใน `po/`
-การแก้ประโยคเดียวใช้แค่การเปลี่ยนแปลงบรรทัดเดียว
+| ภาษา | รหัส | คลื่น | สถานะ |
+|---|---|---|---|
+| 🇷🇺 รัสเซีย | `ru` | 1 | เผยแพร่แล้ว |
+| 🇪🇸 สเปน | `es` | 1 | เผยแพร่แล้ว |
+| 🇧🇷 โปรตุเกส | `pt` | 1 | เผยแพร่แล้ว |
+| 🇻🇳 เวียดนาม | `vi` | 1 | กำลังแปล |
+| 🇹🇷 ตุรกี | `tr` | 1 | กำลังแปล |
+| 🇯🇵 ญี่ปุ่น | `ja` | 2 | วางแผน |
+| 🇰🇷 เกาหลี | `ko` | 2 | วางแผน |
+| 🇮🇩 อินโดนีเซีย | `id` | 2 | วางแผน |
+| 🇹🇭 ไทย | `th` | 2 | วางแผน |
+| 🇨🇳 จีน | `zh` | 3 | วางแผน (ต้องใช้กระจกนอก GFW) |
 
-การแปลมีประโยชน์กับคุณไหม? สนับสนุนผู้แปลด้วยคริปโต —
-**[Buy Me a **Tokens**](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+ภาษาจะถูกเผยแพร่เมื่อแคตตาล็อกแปลครบ ≥10% (CI บังคับ)
+
+พบข้อผิดพลาดหรือความไม่ถูกต้องในการแปล? กรุณาส่ง pull request
+การแปลทำโดยตัวแปลกำหนดเองพร้อมอภิธานศัพท์และโมเดล **Grok-4.6**
+ถ้าการแปลมีประโยชน์ — สนับสนุนผู้แปล:
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 (XMR, BTC, ETH/USDC บนทุกเครือข่าย EVM, USDT-TRC20, SOL, TON)
 
-[English README](README.md)
+## ผู้เขียน
+
+- [Andreas M. Antonopoulos](https://github.com/aantonop)
+- [Gavin Wood](https://github.com/gavofyork)
+- [Carlo Parisi](https://github.com/ManInBlackie)
+- [Alessandro Mazza](https://github.com/alessandromazza98)
+- [Niccolò Pozzolini](https://github.com/choco-cupcake)
+
+## Pipeline
+
+1. ข้อความต้นฉบับถูกดึงออกเป็นแคตตาล็อก gettext (`po/messages.pot`)
+   ด้วย `mdbook-xgettext` จาก [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers)
+2. ส่วนที่ยังไม่ได้แปลถูกแปลโดย LLM:
+   `scripts/translate.py` (API เข้ากันได้กับ OpenAI; ทดสอบกับ xAI/Grok;
+   ใช้กับ OpenRouter, Ollama ได้ด้วย)
+3. การ build แทรกคำแปลทันที:
+   `MDBOOK_BOOK__LANGUAGE=<lang> mdbook build -d book/<lang>`
+4. อัปเดตจาก upstream ถูกซิงก์ทุกวัน
+   (`.github/workflows/sync-upstream.yml`); ส่วนที่เปลี่ยนแปลงถูกติดป้าย
+   `fuzzy` และแปลใหม่เฉพาะส่วนต่าง
+
+## Build ในเครื่อง
+
+```bash
+# คู่เวอร์ชันที่ล็อก: mdbook 0.4.40 + i18n-helpers 0.3.5 (--locked)
+cargo install --version 0.4.40 mdbook
+cargo install --version 0.3.5 --locked mdbook-i18n-helpers
+
+mdbook build -d book/en                       # อังกฤษ (ต้นฉบับ)
+MDBOOK_BOOK__LANGUAGE=ru \
+  mdbook build -d book/ru                     # รัสเซีย
+```
+
+ซิงก์กับ upstream:
+
+```bash
+git fetch upstream
+git merge upstream/develop
+```
+
+## บริจาค
+
+**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
+
+## สัญญาอนุญาต
+
+ผลงานนี้อยู่ภายใต้ Creative Commons ใน 12 เดือนแรกหลังเผยแพร่ จะใช้ภายใต้สัญญา [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution-NonCommercial-NoDerivatives) หลังจากนั้นจะเปลี่ยนเป็นสัญญา [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (Attribution-ShareAlike)
+
+การแปลใน repo นี้เผยแพร่ภายใต้ CC BY-SA 4.0
+โดยให้เครดิตผู้เขียนต้นฉบับที่ระบุไว้ข้างต้น

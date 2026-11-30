@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy Me a Tokens — поддержать перевод Mastering Ethereum</title>
+<meta name="description" content="Поддержать мультиязычный перевод Mastering Ethereum, 2nd Edition: XMR, BTC, ETH (все EVM-сети), SOL, TRON (USDT-TRC20), TON.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0d1117; color: #e6edf3; line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem; }
+  header { text-align: center; margin-bottom: 2.5rem; }
+  h1 { font-size: 2rem; margin: 0 0 .5rem; }
+  .grad { background: linear-gradient(90deg, #4a9eff, #a371f7, #f778ba);
+          -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: #8b949e; max-width: 620px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.25rem; }
+  .card {
+    background: #161b22; border: 1px solid #30363d; border-radius: 14px;
+    padding: 1.4rem; display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+  .card:hover { border-color: #4a9eff; }
+  .qr { flex: 0 0 128px; }
+  .qr img { width: 128px; height: 128px; border-radius: 8px; display: block; }
+  .info { flex: 1; min-width: 0; }
+  .coin { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .35rem; }
+  .coin h2 { font-size: 1.05rem; margin: 0; }
+  .tag { font-size: .72rem; color: #8b949e; border: 1px solid #30363d;
+         padding: .1rem .45rem; border-radius: 99px; white-space: nowrap; }
+  .note { font-size: .82rem; color: #8b949e; margin: 0 0 .7rem; }
+  .addr {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem;
+    word-break: break-all; background: #0d1117; border: 1px solid #30363d;
+    border-radius: 8px; padding: .55rem .7rem; margin: 0 0 .7rem; color: #a5d6ff;
+  }
+  button {
+    font: inherit; font-size: .85rem; cursor: pointer;
+    background: #21262d; color: #e6edf3; border: 1px solid #30363d;
+    border-radius: 8px; padding: .45rem 1rem;
+  }
+  button:hover { background: #30363d; }
+  button.copied { border-color: #3fb950; color: #3fb950; }
+  .why { margin-top: 2.5rem; background: #161b22; border: 1px solid #30363d;
+         border-radius: 14px; padding: 1.4rem 1.6rem; font-size: .92rem; color: #8b949e; }
+  .why h2 { color: #e6edf3; font-size: 1.05rem; margin-top: 0; }
+  .why a { color: #4a9eff; }
+  footer { text-align: center; margin-top: 2.5rem; font-size: .82rem; color: #6e7681; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Buy Me a <span class="grad">Tokens</span></h1>
+    <p class="sub">Перевод «Mastering Ethereum, 2nd Edition» на десять языков — открытый,
+    без рекламы и платных глав. Если книга помогла — угостите переводчика токенами:
+    любая сеть, любой чек. Адреса — только для донатов, вычитка и новые языки — на них.</p>
+  </header>
+
+  <div class="grid" id="cards"></div>
+
+  <div class="why">
+    <h2>Куда уходят токены</h2>
+    <p>API-затраты на машинный перевод (~$5 на язык), вычитка носителями ключевых глав,
+    зеркала для недоступных регионов иENS. Бюджет открыт: все траты — в
+    <a href="https://github.com/alexpozdnyakof/mastering-ethereum-2">репозитории</a>.</p>
+    <p>При донате на EVM-сетях дешевле всего: <b>Base или Arbitrum</b> (копеечный газ),
+    USDT/USDC — ок. Bitcoin и Monero — для максималистов. TON удобен прямо из Telegram.</p>
+  </div>
+
+  <footer>
+    <p><a href="./">← На главную</a> ·
+    <a href="https://github.com/alexpozdnyakof/mastering-ethereum-2">GitHub</a> ·
+    Книга: CC BY-SA 4.0</p>
+  </footer>
+</div>
+
+<script>
+const WALLETS = [
+  { id: "monero", name: "Monero", tag: "XMR · приватно",
+    note: "Анонимные донаты, адрес и сумма не светятся в публичном реестре.",
+    addr: "46Ct6pCzeD45iuM2ZEjbksHJCRVMX1qG77Rnmm3Nc84VT46yEDRqqRi7LV6M8Uni7gFgs2csfheuo1Mg8VfqfBV32r6tsXZ" },
+  { id: "bitcoin", name: "Bitcoin", tag: "BTC · mainnet",
+    note: "Классика. Формат Native SegWit (bc1q...), комиссии ниже.",
+    addr: "bc1qny33ux7pylv03rqjz6s4hy4x7sagjffx5l9yt6" },
+  { id: "eth", name: "Ethereum / EVM", tag: "ETH · USDT · все EVM-сети",
+    note: "Один адрес для Ethereum, Base, Arbitrum, Optimism, Polygon, BSC. Дешевле всего: Base.",
+    addr: "0x5BB39fEAC68D42Cff6Fe45765030E4F59B7ebcd5" },
+  { id: "tron", name: "Tron", tag: "USDT-TRC20 · TRX",
+    note: "USDT-TRC20 — самый дешёвый способ кинуть стейблы из любой биржи.",
+    addr: "TMMhcBnf8vtyUz3TyJiaxY134aXmPoqA1y" },
+  { id: "sol", name: "Solana", tag: "SOL · USDC-SPL",
+    note: "Быстро и дёшево, стандарт в солана-комьюнити.",
+    addr: "iVqcGVzcWskd6WFHYeBA6PjgSkd5sGg5GEkVGBSDPfC" },
+  { id: "ton", name: "TON", tag: "TON · из Telegram",
+    note: "Отправляется прямо из Wallet в Telegram за секунду.",
+    addr: "UQC4njwcntwyOUW9rh8jdDpzs3uoj4HdZRdJxkbu6TZp4ynT" },
+];
+
+const grid = document.getElementById("cards");
+for (const w of WALLETS) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="qr"><img src="./donate-qr/${w.id}.png" alt="QR ${w.name}" loading="lazy"></div>
+    <div class="info">
+      <div class="coin"><h2>${w.name}</h2><span class="tag">${w.tag}</span></div>
+      <p class="note">${w.note}</p>
+      <p class="addr">${w.addr}</p>
+      <button data-addr="${w.addr}">Скопировать адрес</button>
+    </div>`;
+  grid.appendChild(card);
+}
+grid.addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button[data-addr]");
+  if (!btn) return;
+  navigator.clipboard.writeText(btn.dataset.addr).then(() => {
+    btn.textContent = "Скопировано";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = "Скопировать адрес"; btn.classList.remove("copied"); }, 2000);
+  });
+});
+</script>
+</body>
+</html>

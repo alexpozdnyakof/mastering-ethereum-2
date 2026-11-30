@@ -66,6 +66,8 @@ jobs:
         run: |
           mkdir -p book
           cp index.html book/index.html
+          cp donate.html book/donate.html
+          cp -r donate-qr book/donate-qr
           python3 scripts/generate_sitemap.py book \
             https://alexpozdnyakof.github.io/mastering-ethereum-2
 

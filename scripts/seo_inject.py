@@ -77,6 +77,8 @@ def process(path, lang):
     desc = f"{book} — {title.split(' - ')[0]}. {desc_text}".strip()[:400]
 
     metas = (
+        '<meta name="google-site-verification" '
+        'content="2b5gGfVd9xo33rcFbaEgGnUjmkFU8dQ4H68LVMuQmGs">\n'
         f'<meta name="description" content="{desc}">\n'
         f'<link rel="canonical" href="{url}">\n'
         f'<meta property="og:type" content="website">\n'

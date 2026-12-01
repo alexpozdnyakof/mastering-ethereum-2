@@ -15,7 +15,11 @@
             if (!m || parseInt(m[1], 10) !== expected) { return text; }
             expected++;
         }
-        return lines.map(function (l) { return l.replace(/^\d+([ \t]+|$)/, ''); }).join('\n');
+        // Strip the counter and exactly ONE separator, preserving the code's
+        // own indentation. A bare-number line ("5") becomes an empty line.
+        return lines.map(function (l) {
+            return l.replace(/^\d+([ \t])(?=.)/, '').replace(/^\d+$/, '');
+        }).join('\n');
     }
 
     // playground_text is mdBook's global (book.js) used by the ClipboardJS

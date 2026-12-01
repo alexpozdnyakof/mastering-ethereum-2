@@ -7,3 +7,6 @@ title = "Mastering Ethereum"
 [preprocessor.gettext]
 after = ["links"]
 po-dir = "po"
+
+[output.html]
+additional-js = ["extra/solidity.min.js", "extra/fix-copy.js"]

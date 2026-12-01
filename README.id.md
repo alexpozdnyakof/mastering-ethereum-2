@@ -18,7 +18,7 @@ dibangun dari sumber [ethereumbook/ethereumbook](https://github.com/ethereumbook
 | [🇰🇷 Korea](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | diterbitkan |
 | [🇮🇩 Indonesia](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | diterbitkan |
 | [🇹🇭 Thailand](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | diterbitkan |
-| 🇨🇳 Tiongkok | `zh` | 3 | direncanakan (butuh mirror di luar GFW) |
+| [🇨🇳 Tiongkok](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | diterbitkan |
 
 Sebuah bahasa diterbitkan setelah katalognya diterjemahkan ≥10% (diawasi CI).
 

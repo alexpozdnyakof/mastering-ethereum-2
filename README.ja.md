@@ -18,7 +18,7 @@
 | [🇰🇷 韓国語](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | 公開中 |
 | [🇮🇩 インドネシア語](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | 公開中 |
 | [🇹🇭 タイ語](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | 公開中 |
-| 🇨🇳 中国語 | `zh` | 3 | 予定 (GFW外のミラーが必要) |
+| [🇨🇳 中国語](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | 公開中 |
 
 カタログが10%以上翻訳されるとその言語が公開されます (CIで強制)。
 

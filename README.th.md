@@ -18,7 +18,7 @@
 | [🇰🇷 เกาหลี](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | เผยแพร่แล้ว |
 | [🇮🇩 อินโดนีเซีย](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | เผยแพร่แล้ว |
 | [🇹🇭 ไทย](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | เผยแพร่แล้ว |
-| 🇨🇳 จีน | `zh` | 3 | วางแผน (ต้องใช้กระจกนอก GFW) |
+| [🇨🇳 จีน](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | เผยแพร่แล้ว |
 
 ภาษาจะถูกเผยแพร่เมื่อแคตตาล็อกแปลครบ ≥10% (CI บังคับ)
 

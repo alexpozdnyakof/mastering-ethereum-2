@@ -14,10 +14,10 @@ Bản trực tuyến miễn phí của **Mastering Ethereum, 2nd Edition** bằn
 | [🇧🇷 Tiếng Bồ Đào Nha](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | đã xuất bản |
 | [🇻🇳 Tiếng Việt](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | đã xuất bản |
 | [🇹🇷 Tiếng Thổ Nhĩ Kỳ](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | đã xuất bản |
-| 🇯🇵 Tiếng Nhật | `ja` | 2 | đã xuất bản |
-| 🇰🇷 Tiếng Hàn | `ko` | 2 | đã xuất bản |
-| 🇮🇩 Tiếng Indonesia | `id` | 2 | đã xuất bản |
-| 🇹🇭 Tiếng Thái | `th` | 2 | đã xuất bản |
+| [🇯🇵 Tiếng Nhật](https://alexpozdnyakof.github.io/mastering-ethereum-2/ja/) | `ja` | 2 | đã xuất bản |
+| [🇰🇷 Tiếng Hàn](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | đã xuất bản |
+| [🇮🇩 Tiếng Indonesia](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | đã xuất bản |
+| [🇹🇭 Tiếng Thái](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | đã xuất bản |
 | 🇨🇳 Tiếng Trung | `zh` | 3 | đã lên kế hoạch (cần mirror ngoài GFW) |
 
 Một ngôn ngữ được xuất bản khi danh mục của nó được dịch ≥10% (CI kiểm soát).

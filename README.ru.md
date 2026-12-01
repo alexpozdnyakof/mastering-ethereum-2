@@ -14,10 +14,10 @@
 | [🇧🇷 Португальский](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | опубликован |
 | [🇻🇳 Вьетнамский](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | опубликован |
 | [🇹🇷 Турецкий](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | опубликован |
-| 🇯🇵 Японский | `ja` | 2 | опубликован |
-| 🇰🇷 Корейский | `ko` | 2 | опубликован |
-| 🇮🇩 Индонезийский | `id` | 2 | опубликован |
-| 🇹🇭 Тайский | `th` | 2 | опубликован |
+| [🇯🇵 Японский](https://alexpozdnyakof.github.io/mastering-ethereum-2/ja/) | `ja` | 2 | опубликован |
+| [🇰🇷 Корейский](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | опубликован |
+| [🇮🇩 Индонезийский](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | опубликован |
+| [🇹🇭 Тайский](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | опубликован |
 | 🇨🇳 Китайский | `zh` | 3 | запланирован (нужны зеркала за GFW) |
 
 Язык публикуется, когда его каталог переведён на ≥10% (контролируется в CI).

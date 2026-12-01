@@ -14,10 +14,10 @@ construída a partir das fontes de [ethereumbook/ethereumbook](https://github.co
 | [🇧🇷 Português](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | publicado |
 | [🇻🇳 Vietnamita](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | publicado |
 | [🇹🇷 Turco](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | publicado |
-| 🇯🇵 Japonês | `ja` | 2 | publicado |
-| 🇰🇷 Coreano | `ko` | 2 | publicado |
-| 🇮🇩 Indonésio | `id` | 2 | publicado |
-| 🇹🇭 Tailandês | `th` | 2 | publicado |
+| [🇯🇵 Japonês](https://alexpozdnyakof.github.io/mastering-ethereum-2/ja/) | `ja` | 2 | publicado |
+| [🇰🇷 Coreano](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | publicado |
+| [🇮🇩 Indonésio](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | publicado |
+| [🇹🇭 Tailandês](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | publicado |
 | 🇨🇳 Chinês | `zh` | 3 | planejado (precisa de espelhos fora do GFW) |
 
 Um idioma é publicado quando seu catálogo está traduzido em ≥10% (verificado no CI).

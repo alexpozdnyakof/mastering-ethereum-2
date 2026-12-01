@@ -14,10 +14,10 @@
 | [🇧🇷 ポルトガル語](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | 公開済み |
 | [🇻🇳 ベトナム語](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | 公開中 |
 | [🇹🇷 トルコ語](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/) | `tr` | 1 | 公開中 |
-| 🇯🇵 日本語 | `ja` | 2 | 公開中 |
-| 🇰🇷 韓国語 | `ko` | 2 | 公開中 |
-| 🇮🇩 インドネシア語 | `id` | 2 | 公開中 |
-| 🇹🇭 タイ語 | `th` | 2 | 公開中 |
+| [🇯🇵 日本語](https://alexpozdnyakof.github.io/mastering-ethereum-2/ja/) | `ja` | 2 | 公開中 |
+| [🇰🇷 韓国語](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | 公開中 |
+| [🇮🇩 インドネシア語](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | 公開中 |
+| [🇹🇭 タイ語](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | 公開中 |
 | 🇨🇳 中国語 | `zh` | 3 | 予定 (GFW外のミラーが必要) |
 
 カタログが10%以上翻訳されるとその言語が公開されます (CIで強制)。

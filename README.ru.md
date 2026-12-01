@@ -18,7 +18,7 @@
 | [🇰🇷 Корейский](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | опубликован |
 | [🇮🇩 Индонезийский](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | опубликован |
 | [🇹🇭 Тайский](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | опубликован |
-| 🇨🇳 Китайский | `zh` | 3 | запланирован (нужны зеркала за GFW) |
+| [🇨🇳 Китайский](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | опубликован |
 
 Язык публикуется, когда его каталог переведён на ≥10% (контролируется в CI).
 

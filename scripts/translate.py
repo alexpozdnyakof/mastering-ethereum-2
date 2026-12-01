@@ -118,6 +118,21 @@ GLOSSARY = {
         "decorator": "ดีคอเรเตอร์",
         "modifier": "โมดิฟายเออร์",
     },
+    "Chinese": {
+        "smart contract": "智能合约",
+        "reentrancy": "重入",
+        "gas": "燃料",
+        "blockchain": "区块链",
+        "wallet": "钱包",
+        "private key": "私钥",
+        "transaction": "交易",
+        "overflow": "溢出",
+        "underflow": "下溢",
+        "stake": "质押",
+        "validator": "验证者",
+        "decorator": "装饰器",
+        "modifier": "修饰器",
+    },
 }
 
 SYSTEM_TEMPLATE = """You are a professional technical translator translating \

@@ -18,7 +18,7 @@ built from the sources of [ethereumbook/ethereumbook](https://github.com/ethereu
 | [🇰🇷 Korean](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | published |
 | [🇮🇩 Indonesian](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | published |
 | [🇹🇭 Thai](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | published |
-| 🇨🇳 Chinese | `zh` | 3 | planned (needs mirrors beyond GFW) |
+| [🇨🇳 Chinese](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | published |
 
 A language is published once its catalog is ≥10% translated (enforced in CI).
 

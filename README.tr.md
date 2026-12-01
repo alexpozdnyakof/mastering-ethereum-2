@@ -18,7 +18,7 @@
 | [🇰🇷 Korece](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | yayında |
 | [🇮🇩 Endonezce](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | yayında |
 | [🇹🇭 Tayca](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | yayında |
-| 🇨🇳 Çince | `zh` | 3 | planlandı (GFW dışında ayna gerektirir) |
+| [🇨🇳 Çince](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | yayında |
 
 Bir dil, kataloğu ≥%10 çevrildiğinde yayımlanır (CI denetler).
 

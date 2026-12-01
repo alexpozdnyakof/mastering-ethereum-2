@@ -18,7 +18,7 @@
 | [🇰🇷 韩语](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | 已发布 |
 | [🇮🇩 印尼语](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | 已发布 |
 | [🇹🇭 泰语](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | 已发布 |
-| 🇨🇳 中文 | `zh` | 3 | 计划中（需要 GFW 之外的镜像） |
+| [🇨🇳 中文](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | 已发布 |
 
 目录翻译达到 ≥10% 后，该语言即发布（由 CI 强制执行）。
 

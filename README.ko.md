@@ -18,7 +18,7 @@
 | [🇰🇷 한국어](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/) | `ko` | 2 | 게시됨 |
 | [🇮🇩 인도네시아어](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | 게시됨 |
 | [🇹🇭 태국어](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | 게시됨 |
-| 🇨🇳 중국어 | `zh` | 3 | 예정 (GFW 밖 미러 필요) |
+| [🇨🇳 중국어](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | 게시됨 |
 
 카탈로그가 10% 이상 번역되면 해당 언어가 게시됩니다 (CI가 강제).
 

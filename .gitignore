@@ -3,3 +3,4 @@ book
 __pycache__/
 .env
 plan.md
+.DS_Store

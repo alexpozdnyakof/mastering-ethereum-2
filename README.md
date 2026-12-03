@@ -41,13 +41,20 @@ model. If you like the translation — support the author:
 1. Source text is extracted into gettext catalogs (`po/messages.pot`) with
    `mdbook-xgettext` from [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers).
 2. Untranslated segments are translated by an LLM:
-   `scripts/translate.py` (OpenAI-compatible API; tested with xAI/Grok;
-   also works with OpenRouter, Ollama).
+   [bookbabel](https://github.com/alexpozdnyakof/bookbabel) (Rust, any
+   OpenAI-compatible API; tested with xAI/Grok; also works with OpenRouter,
+   Ollama). Per-language term glossaries live in `glossaries/`
+   (`bookbabel translate --glossary glossaries/glossary.<lang>.toml`).
+   The legacy `scripts/translate.py` is kept for glossary annotations.
 3. Build substitutes translations on the fly:
    `MDBOOK_BOOK__LANGUAGE=<lang> mdbook build -d book/<lang>`.
 4. Upstream updates are synced daily
    (`.github/workflows/sync-upstream.yml`); changed segments are marked
    `fuzzy` and only the delta gets re-translated.
+5. The English edition also has a narrated audiobook (`bookbabel voice`,
+   Grok TTS): code listings are explained aloud by an LLM narrator, chapters
+   are published as the `audiobook` release asset and embedded into chapter
+   pages by `scripts/audio_inject.py`.
 
 ## Local build
 

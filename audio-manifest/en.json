@@ -1,0 +1,173 @@
+[
+  {
+    "duration_s": 844,
+    "file": "preface.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "preface",
+    "title": "Preface",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 4377,
+    "file": "chapter_5.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_5",
+    "title": "Chapter 5: Wallets",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 48,
+    "file": "intro.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "intro",
+    "title": "Mastering Ethereum: 2nd Edition",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 1969,
+    "file": "chapter_1.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_1",
+    "title": "Chapter 1. What Is Ethereum?",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 2619,
+    "file": "chapter_2.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_2",
+    "title": "Chapter 2. Ethereum Basics",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 2250,
+    "file": "chapter_3.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_3",
+    "title": "Chapter 3. Ethereum Nodes",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 4736,
+    "file": "chapter_4.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_4",
+    "title": "Chapter 4. Cryptography",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 3741,
+    "file": "chapter_6.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_6",
+    "title": "Chapter 6. Transactions",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 1086,
+    "file": "chapter_7.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_7",
+    "title": "Chapter 7. Smart Contracts and Solidity",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 1214,
+    "file": "chapter_8.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_8",
+    "title": "Chapter 8. Smart Contracts and Vyper",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 5923,
+    "file": "chapter_9.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_9",
+    "title": "Chapter 9. Smart Contract Security",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 1965,
+    "file": "chapter_10.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_10",
+    "title": "Chapter 10. Tokens",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 1773,
+    "file": "chapter_11.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_11",
+    "title": "Chapter 11. Oracles",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 1841,
+    "file": "chapter_12.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_12",
+    "title": "Chapter 12. Decentralized Applications",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 2325,
+    "file": "chapter_13.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_13",
+    "title": "Chapter 13. Decentralized Finance",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 5486,
+    "file": "chapter_14.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_14",
+    "title": "Chapter 14. The Ethereum Virtual Machine",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 4125,
+    "file": "chapter_15.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_15",
+    "title": "Chapter 15. Consensus",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 3700,
+    "file": "chapter_16.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_16",
+    "title": "Chapter 16. Scaling Ethereum",
+    "voice": "sal"
+  },
+  {
+    "duration_s": 2312,
+    "file": "chapter_17.mp3",
+    "language": "en",
+    "model": "grok-tts",
+    "slug": "chapter_17",
+    "title": "Chapter 17. Zero-Knowledge Proofs",
+    "voice": "sal"
+  }
+]

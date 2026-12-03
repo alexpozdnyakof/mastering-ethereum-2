@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 """Inject an audio player into chapter pages that have audiobook files.
 
-Expects audio at book/audio/<lang>/<slug>.mp3 with a manifest.json per
-language (produced by `bookbabel voice`):
+Audio lives as GitHub release assets (tag audiobook-<lang>, one mp3 per
+chapter) — Pages can't hold hundreds of megabytes of audio, release assets
+stream fine (range requests supported).
+
+Manifests live in the repo at audio-manifest/<lang>.json (produced by
+`bookbabel voice`):
     [{"slug": "chapter_9", "title": "...", "file": "chapter_9.mp3",
       "duration_s": 1234, ...}, ...]
 
 For each entry, book/<lang>/<slug>.html gets a player right after the first
-</h1>: native <audio controls preload="none">, playback-rate buttons and
-localStorage position memory. Pages without audio are untouched.
+</h1> inside <main>: native <audio controls preload="none">, playback-rate
+buttons and localStorage position memory. Pages without audio are untouched.
 
 Usage:
-    python3 scripts/audio_inject.py book
+    python3 scripts/audio_inject.py book \
+        https://github.com/alexpozdnyakof/mastering-ethereum-2/releases/download
 """
 
 import json
@@ -19,6 +24,10 @@ import sys
 from pathlib import Path
 
 BASE = Path(sys.argv[1] if len(sys.argv) > 1 else "book")
+RELEASES = (sys.argv[2] if len(sys.argv) > 2 else
+            "https://github.com/alexpozdnyakof/mastering-ethereum-2/releases/download"
+            ).rstrip("/")
+MANIFESTS = Path("audio-manifest")
 
 LISTEN_LABEL = {
     "ru": "Слушать главу",
@@ -37,7 +46,7 @@ padding:.8rem 1rem;margin:1rem 0 1.5rem;font-size:.9rem">
     </span>
   </div>
   <audio controls preload="none" style="width:100%"
-    src="../audio/{lang}/{file}"></audio>
+    src="{releases}/audiobook-{lang}/{file}"></audio>
 </div>
 <script>
 (function () {{
@@ -70,20 +79,16 @@ def fmt_mins(duration_s):
     return max(1, round(duration_s / 60))
 
 
-def process_lang(audio_dir):
-    lang = audio_dir.name
-    manifest = audio_dir / "manifest.json"
+def process_lang(lang, entries):
     pages_dir = BASE / lang
     if not pages_dir.is_dir():
         print(f"audio_inject: {lang}: страницы не собраны, пропуск")
         return 0
-    entries = json.loads(manifest.read_text(encoding="utf-8"))
     label = LISTEN_LABEL.get(lang, LISTEN_DEFAULT)
     count = 0
     for e in entries:
         page = pages_dir / f"{e['slug']}.html"
-        audio_file = audio_dir / e["file"]
-        if not page.exists() or not audio_file.exists():
+        if not page.exists():
             continue
         text = page.read_text(encoding="utf-8")
         if "ab-player" in text:  # идемпотентность
@@ -94,6 +99,7 @@ def process_lang(audio_dir):
             slug=e["slug"],
             lang=lang,
             file=e["file"],
+            releases=RELEASES,
         )
         # после первого заголовка главы внутри <main> (в шапке mdbook тоже
         # есть h1 с названием книги — его пропускаем)
@@ -111,16 +117,16 @@ def process_lang(audio_dir):
 
 
 def main():
-    audio_root = BASE / "audio"
-    if not audio_root.is_dir():
-        print("audio_inject: book/audio нет, пропуск")
+    if not MANIFESTS.is_dir():
+        print("audio_inject: audio-manifest/ нет, пропуск")
         return
     total = 0
-    for audio_dir in sorted(audio_root.iterdir()):
-        if audio_dir.is_dir() and (audio_dir / "manifest.json").exists():
-            n = process_lang(audio_dir)
-            print(f"audio_inject: {audio_dir.name}: плеер на {n} страницах")
-            total += n
+    for manifest in sorted(MANIFESTS.glob("*.json")):
+        lang = manifest.stem
+        entries = json.loads(manifest.read_text(encoding="utf-8"))
+        n = process_lang(lang, entries)
+        print(f"audio_inject: {lang}: плеер на {n} страницах")
+        total += n
     print(f"audio_inject: всего {total} страниц")
 
 

@@ -1,15 +1,20 @@
+<a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html"><img src="buy-me-a-token-button.png" width="174" height="41" alt="Buy Me a Tokens"></a>
+<br>
+
 # Menguasai Ethereum, edisi ke-2 — edisi multibahasa
 
-[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
+[English (audio)](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md) | [Русский](README.ru.md)
 
 Edisi daring gratis **Mastering Ethereum, 2nd Edition** dalam 10 bahasa,
 dibangun dari sumber [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
 (mdBook + gettext) dan diterbitkan di
 **[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**.
 
+**[Baca online](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/)**
+
 | Bahasa | Kode | Gelombang | Status |
 |---|---|---|---|
-| [🇷🇺 Rusia](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | diterbitkan |
+| [🇬🇧 English (audio)](https://alexpozdnyakof.github.io/mastering-ethereum-2/en/) | `en` | — | diterbitkan |
 | [🇪🇸 Spanyol](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | diterbitkan |
 | [🇧🇷 Portugis](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | diterbitkan |
 | [🇻🇳 Vietnam](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | diterbitkan |
@@ -19,14 +24,11 @@ dibangun dari sumber [ethereumbook/ethereumbook](https://github.com/ethereumbook
 | [🇮🇩 Indonesia](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | diterbitkan |
 | [🇹🇭 Thailand](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | diterbitkan |
 | [🇨🇳 Tiongkok](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | diterbitkan |
+| [🇷🇺 Rusia](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | diterbitkan |
 
 Sebuah bahasa diterbitkan setelah katalognya diterjemahkan ≥10% (diawasi CI).
 
-Menemukan kesalahan atau ketidaktepatan dalam terjemahan? Silakan kirim pull request.
-Terjemahan dikerjakan oleh agen khusus dengan glosarium dan model **Grok-4.6**.
-Jika terjemahan ini bermanfaat — dukung penulis:
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
-(XMR, BTC, ETH/USDC di semua jaringan EVM, USDT-TRC20, SOL, TON).
+Terjemahan dibuat dengan [Bookbabel](https://github.com/alexpozdnyakof/bookbabel). Jika Anda menemukan kesalahan, silakan kirim pull request.
 
 ## Penulis
 
@@ -68,9 +70,6 @@ git fetch upstream
 git merge upstream/develop
 ```
 
-## Donasi
-
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 
 ## Lisensi
 

@@ -1,15 +1,20 @@
+<a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html"><img src="buy-me-a-token-button.png" width="174" height="41" alt="Buy Me a Tokens"></a>
+<br>
+
 # 《精通以太坊》第2版 — 多语言版
 
-[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
+[English (audio)](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md) | [Русский](README.ru.md)
 
 **Mastering Ethereum, 2nd Edition** 的 10 语言免费在线版，
 基于 [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook) 的源文件构建
 （mdBook + gettext），发布在
 **[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**。
 
+**[在线阅读](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/)**
+
 | 语言 | 代码 | 批次 | 状态 |
 |---|---|---|---|
-| [🇷🇺 俄语](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | 已发布 |
+| [🇬🇧 English (audio)](https://alexpozdnyakof.github.io/mastering-ethereum-2/en/) | `en` | — | 已发布 |
 | [🇪🇸 西班牙语](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | 已发布 |
 | [🇧🇷 葡萄牙语](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | 已发布 |
 | [🇻🇳 越南语](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | 已发布 |
@@ -19,14 +24,11 @@
 | [🇮🇩 印尼语](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | 已发布 |
 | [🇹🇭 泰语](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | 已发布 |
 | [🇨🇳 中文](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | 已发布 |
+| [🇷🇺 俄语](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | 已发布 |
 
 目录翻译达到 ≥10% 后，该语言即发布（由 CI 强制执行）。
 
-发现翻译错误或不当之处？请提交 pull request。
-翻译由带术语表的自定义代理和 **Grok-4.6** 模型完成。
-喜欢这个翻译？请用加密货币支持译者：
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
-（XMR、BTC、所有 EVM 网络上的 ETH/USDC、USDT-TRC20、SOL、TON）。
+翻译由 [Bookbabel](https://github.com/alexpozdnyakof/bookbabel) 完成。如发现错误，请提交 pull request。
 
 ## 作者
 
@@ -68,9 +70,6 @@ git fetch upstream
 git merge upstream/develop
 ```
 
-## 捐赠
-
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 
 ## 许可
 

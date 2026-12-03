@@ -1,15 +1,20 @@
+<a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html"><img src="buy-me-a-token-button.png" width="174" height="41" alt="Buy Me a Tokens"></a>
+<br>
+
 # 마스터링 이더리움, 2판 — 다국어판
 
-[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
+[English (audio)](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md) | [Русский](README.ru.md)
 
 **Mastering Ethereum, 2nd Edition**의 10개 언어 묣요 온라인판.
 [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook) 소스에서
 (mdBook + gettext) 빌드되어
 **[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**에 게시되었습니다.
 
+**[온라인으로 읽기](https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/)**
+
 | 언어 | 코드 | 웨이브 | 상태 |
 |---|---|---|---|
-| [🇷🇺 러시아어](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | 게시됨 |
+| [🇬🇧 English (audio)](https://alexpozdnyakof.github.io/mastering-ethereum-2/en/) | `en` | — | 게시됨 |
 | [🇪🇸 스페인어](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | 게시됨 |
 | [🇧🇷 포르투갈어](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | 게시됨 |
 | [🇻🇳 베트남어](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | 게시됨 |
@@ -19,14 +24,11 @@
 | [🇮🇩 인도네시아어](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | 게시됨 |
 | [🇹🇭 태국어](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | 게시됨 |
 | [🇨🇳 중국어](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | 게시됨 |
+| [🇷🇺 러시아어](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | 게시됨 |
 
 카탈로그가 10% 이상 번역되면 해당 언어가 게시됩니다 (CI가 강제).
 
-번역에서 오류나 부정확한 부분을 찾으셨나요? pull request를 본내 주세요.
-번역은 용어집을 갖춘 커스텀 에이전트와 **Grok-4.6** 모델로 수행되었습니다.
-번역이 마음에 든다면 — 저자를 후원해 주세요:
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
-(XMR, BTC, 모든 EVM 네트워크의 ETH/USDC, USDT-TRC20, SOL, TON).
+번역은 [Bookbabel](https://github.com/alexpozdnyakof/bookbabel)로 만들어졌습니다. 오류를 발견하시면 pull request를 본내 주세요.
 
 ## 저자
 
@@ -68,9 +70,6 @@ git fetch upstream
 git merge upstream/develop
 ```
 
-## 후원
-
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 
 ## 라이선스
 

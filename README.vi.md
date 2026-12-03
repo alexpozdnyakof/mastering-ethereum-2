@@ -1,15 +1,20 @@
+<a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html"><img src="buy-me-a-token-button.png" width="174" height="41" alt="Buy Me a Tokens"></a>
+<br>
+
 # Làm chủ Ethereum, ấn bản 2 — bản đa ngôn ngữ
 
-[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
+[English (audio)](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md) | [Русский](README.ru.md)
 
 Bản trực tuyến miễn phí của **Mastering Ethereum, 2nd Edition** bằng 10 ngôn ngữ,
 được xây dựng từ mã nguồn của [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
 (mdBook + gettext) và xuất bản trên
 **[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**.
 
+**[Đọc trực tuyến](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/)**
+
 | Ngôn ngữ | Mã | Đợt | Trạng thái |
 |---|---|---|---|
-| [🇷🇺 Tiếng Nga](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | đã xuất bản |
+| [🇬🇧 English (audio)](https://alexpozdnyakof.github.io/mastering-ethereum-2/en/) | `en` | — | đã xuất bản |
 | [🇪🇸 Tiếng Tây Ban Nha](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | đã xuất bản |
 | [🇧🇷 Tiếng Bồ Đào Nha](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | đã xuất bản |
 | [🇻🇳 Tiếng Việt](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | đã xuất bản |
@@ -19,14 +24,11 @@ Bản trực tuyến miễn phí của **Mastering Ethereum, 2nd Edition** bằn
 | [🇮🇩 Tiếng Indonesia](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | đã xuất bản |
 | [🇹🇭 Tiếng Thái](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | đã xuất bản |
 | [🇨🇳 Tiếng Trung](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | đã xuất bản |
+| [🇷🇺 Tiếng Nga](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | đã xuất bản |
 
 Một ngôn ngữ được xuất bản khi danh mục của nó được dịch ≥10% (CI kiểm soát).
 
-Phát hiện lỗi hoặc sự không chính xác trong bản dịch? Vui lòng gửi pull request.
-Bản dịch được thực hiện bởi một tác tử tùy chỉnh với bảng thuật ngữ và mô hình
-**Grok-4.6**. Nếu bạn thích bản dịch — hãy ủng hộ tác giả:
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
-(XMR, BTC, ETH/USDC trên mọi mạng EVM, USDT-TRC20, SOL, TON).
+Bản dịch được thực hiện bằng [Bookbabel](https://github.com/alexpozdnyakof/bookbabel). Nếu bạn phát hiện lỗi, vui lòng gửi pull request.
 
 ## Tác giả
 
@@ -68,9 +70,6 @@ git fetch upstream
 git merge upstream/develop
 ```
 
-## Ủng hộ
-
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 
 ## Giấy phép
 

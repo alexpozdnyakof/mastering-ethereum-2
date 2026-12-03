@@ -52,7 +52,7 @@ FOOTER_TEXT = {
     "zh": "发现错误或想改进翻译？请创建 {link}。",
 }
 
-FOOTER = """<div style="max-width:750px;margin:2.5rem auto 2rem;padding:0 15px;color:#8b949e">
+FOOTER = """<div style="margin:3rem 0 0;color:#8b949e">
 {text}
 </div>"""
 
@@ -93,7 +93,10 @@ def process(path, lang):
     if lang in FOOTER_TEXT:
         link = f'<a href="{PULLS_URL}">pull request</a>'
         footer = FOOTER.format(text=FOOTER_TEXT[lang].format(link=link))
-        text = text.replace("</body>", footer + "\n</body>", 1)
+        if "</main>" in text:
+            text = text.replace("</main>", footer + "\n</main>", 1)
+        else:
+            text = text.replace("</body>", footer + "\n</body>", 1)
     path.write_text(text, encoding="utf-8")
 
 

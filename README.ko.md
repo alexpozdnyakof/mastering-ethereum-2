@@ -1,4 +1,4 @@
-<a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html"><img src="buy-me-a-token-button.png" width="174" height="41" alt="Buy Me a Tokens"></a>
+<a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html"><img src="fuel-my-ai-button.png" width="178" height="41" alt="Fuel my AI"></a>
 <br>
 
 # 마스터링 이더리움, 2판 — 다국어판

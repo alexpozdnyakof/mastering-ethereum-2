@@ -22,6 +22,7 @@ HOST = (sys.argv[2] if len(sys.argv) > 2
         else "https://alexpozdnyakof.github.io/mastering-ethereum-2").rstrip("/")
 
 LANGS = {
+    "en": ("Mastering Ethereum, 2nd Edition", "Support the project"),
     "ru": ("Осваиваем Ethereum, 2-е изд.", "Поддержать перевод"),
     "es": ("Dominando Ethereum, 2.ª ed.", "Apoyar la traducción"),
     "pt": ("Dominando Ethereum, 2ª ed.", "Apoiar a tradução"),
@@ -36,6 +37,7 @@ LANGS = {
 DEFAULT = ("Mastering Ethereum, 2nd Edition", "Support the translation")
 
 BANNER_TEXT = {
+    "en": "Free community edition with narrated audiobook · Found an error in the original? Report it upstream · Enjoying it? Support the project with crypto:",
     "ru": "Перевод выполнен с помощью Grok-4.6 · Нашли ошибку — присылайте pull request · Перевод полезен? Поддержите автора криптой на токены:",
     "es": "Traducción realizada con Grok-4.6 · ¿Encontraste un error? Envía un pull request · ¿Te fue útil? Apoya al autor con cripto:",
     "pt": "Tradução feita com Grok-4.6 · Encontrou um erro? Envie um pull request · Foi útil? Apoie o autor com cripto:",

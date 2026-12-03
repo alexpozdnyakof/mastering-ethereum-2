@@ -1,15 +1,20 @@
+<a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html"><img src="buy-me-a-token-button.png" width="174" height="41" alt="Buy Me a Tokens"></a>
+<br>
+
 # Осваиваем Ethereum, 2-е издание — мультиязычное издание
 
-[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
+[English (audio)](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md) | [Русский](README.ru.md)
 
 Бесплатная онлайн-версия книги **Mastering Ethereum, 2nd Edition** на 10 языках,
 собранная из исходников [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
 (mdBook + gettext) и опубликованная на
 **[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**.
 
+**[Читать онлайн](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/)**
+
 | Язык | Код | Волна | Статус |
 |---|---|---|---|
-| [🇷🇺 Русский](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | опубликован |
+| [🇬🇧 English (audio)](https://alexpozdnyakof.github.io/mastering-ethereum-2/en/) | `en` | — | опубликован |
 | [🇪🇸 Испанский](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | опубликован |
 | [🇧🇷 Португальский](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | опубликован |
 | [🇻🇳 Вьетнамский](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | опубликован |
@@ -19,14 +24,11 @@
 | [🇮🇩 Индонезийский](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | опубликован |
 | [🇹🇭 Тайский](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | опубликован |
 | [🇨🇳 Китайский](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | опубликован |
+| [🇷🇺 Русский](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | опубликован |
 
 Язык публикуется, когда его каталог переведён на ≥10% (контролируется в CI).
 
-Нашли ошибки или неточности в переводе? Пожалуйста, отправьте pull request.
-Перевод выполнен кастомным агентом с глоссарием и моделью **Grok-4.6**.
-Если вам нравится перевод — поддержите автора:
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
-(XMR, BTC, ETH/USDC во всех EVM-сетях, USDT-TRC20, SOL, TON).
+Перевод выполнен с помощью [Bookbabel](https://github.com/alexpozdnyakof/bookbabel). Если вы нашли ошибки — присылайте pull request.
 
 ## Авторы
 
@@ -68,9 +70,6 @@ git fetch upstream
 git merge upstream/develop
 ```
 
-## Донат
-
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 
 ## Лицензия
 

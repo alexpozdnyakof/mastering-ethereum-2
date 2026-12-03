@@ -1,15 +1,20 @@
+<a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html"><img src="buy-me-a-token-button.png" width="174" height="41" alt="Buy Me a Tokens"></a>
+<br>
+
 # Mastering Ethereum ฉบับที่ 2 — ฉบับหลายภาษา
 
-[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
+[English (audio)](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md) | [Русский](README.ru.md)
 
 **Mastering Ethereum, 2nd Edition** ฉบับออนไลน์ฟรีใน 10 ภาษา
 สร้างจากซอร์สของ [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
 (mdBook + gettext) และเผยแพร่บน
 **[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**
 
+**[อ่านออนไลน์](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/)**
+
 | ภาษา | รหัส | คลื่น | สถานะ |
 |---|---|---|---|
-| [🇷🇺 รัสเซีย](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | เผยแพร่แล้ว |
+| [🇬🇧 English (audio)](https://alexpozdnyakof.github.io/mastering-ethereum-2/en/) | `en` | — | เผยแพร่แล้ว |
 | [🇪🇸 สเปน](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | เผยแพร่แล้ว |
 | [🇧🇷 โปรตุเกส](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | เผยแพร่แล้ว |
 | [🇻🇳 เวียดนาม](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | เผยแพร่แล้ว |
@@ -19,14 +24,11 @@
 | [🇮🇩 อินโดนีเซีย](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | เผยแพร่แล้ว |
 | [🇹🇭 ไทย](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | เผยแพร่แล้ว |
 | [🇨🇳 จีน](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | เผยแพร่แล้ว |
+| [🇷🇺 รัสเซีย](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | เผยแพร่แล้ว |
 
 ภาษาจะถูกเผยแพร่เมื่อแคตตาล็อกแปลครบ ≥10% (CI บังคับ)
 
-พบข้อผิดพลาดหรือความไม่ถูกต้องในการแปล? กรุณาส่ง pull request
-การแปลทำโดยตัวแปลกำหนดเองพร้อมอภิธานศัพท์และโมเดล **Grok-4.6**
-ถ้าการแปลมีประโยชน์ — สนับสนุนผู้แปล:
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
-(XMR, BTC, ETH/USDC บนทุกเครือข่าย EVM, USDT-TRC20, SOL, TON)
+คำแปลนี้จัดทำด้วย [Bookbabel](https://github.com/alexpozdnyakof/bookbabel) หากพบข้อผิดพลาด โปรดส่ง pull request
 
 ## ผู้เขียน
 
@@ -68,9 +70,6 @@ git fetch upstream
 git merge upstream/develop
 ```
 
-## บริจาค
-
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 
 ## สัญญาอนุญาต
 

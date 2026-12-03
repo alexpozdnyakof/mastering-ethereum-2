@@ -1,15 +1,20 @@
+<a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html"><img src="buy-me-a-token-button.png" width="174" height="41" alt="Buy Me a Tokens"></a>
+<br>
+
 # Dominando Ethereum, 2ª edição — edição multilíngue
 
-[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
+[English (audio)](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md) | [Русский](README.ru.md)
 
 Edição on-line gratuita de **Mastering Ethereum, 2nd Edition** em 10 idiomas,
 construída a partir das fontes de [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook)
 (mdBook + gettext) e publicada em
 **[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)**.
 
+**[Ler online](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/)**
+
 | Idioma | Código | Onda | Status |
 |---|---|---|---|
-| [🇷🇺 Russo](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | publicado |
+| [🇬🇧 English (audio)](https://alexpozdnyakof.github.io/mastering-ethereum-2/en/) | `en` | — | publicado |
 | [🇪🇸 Espanhol](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | publicado |
 | [🇧🇷 Português](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | publicado |
 | [🇻🇳 Vietnamita](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | publicado |
@@ -19,14 +24,11 @@ construída a partir das fontes de [ethereumbook/ethereumbook](https://github.co
 | [🇮🇩 Indonésio](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | publicado |
 | [🇹🇭 Tailandês](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | publicado |
 | [🇨🇳 Chinês](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | publicado |
+| [🇷🇺 Russo](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | publicado |
 
 Um idioma é publicado quando seu catálogo está traduzido em ≥10% (verificado no CI).
 
-Encontrou erros ou imprecisões na tradução? Por favor, envie um pull request.
-A tradução foi feita por um agente personalizado com glossário e o modelo
-**Grok-4.6**. Se gostou da tradução — apoie o autor:
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
-(XMR, BTC, ETH/USDC em todas as redes EVM, USDT-TRC20, SOL, TON).
+A tradução foi feita com o [Bookbabel](https://github.com/alexpozdnyakof/bookbabel). Se encontrar erros, envie um pull request.
 
 ## Autores
 
@@ -68,9 +70,6 @@ git fetch upstream
 git merge upstream/develop
 ```
 
-## Doação
-
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
 
 ## Licença
 

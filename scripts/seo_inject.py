@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Пост-обработка HTML после mdbook build: SEO-теги + донат-баннер.
+"""Пост-обработка HTML после mdbook build: SEO-теги + футер про pull request.
 
 Для каждой book/<lang>/**/*.html:
 - <meta name="description"> из первого абзаца (шаблон на языке страницы)
 - Open Graph (og:title/description/url/type/site_name) + twitter:card
 - <link rel="canonical"> с абсолютным URL
-- локализованный донат-баннер перед </body> (ссылка на /donate.html)
+- локализованный футер «нашли ошибку — создайте pull request» перед </body>
+  (только для переведённых языков; английская версия — без футера)
 
 Использование:
     python3 scripts/seo_inject.py book \
@@ -22,41 +23,38 @@ HOST = (sys.argv[2] if len(sys.argv) > 2
         else "https://alexpozdnyakof.github.io/mastering-ethereum-2").rstrip("/")
 
 LANGS = {
-    "en": ("Mastering Ethereum, 2nd Edition", "Support the project"),
-    "ru": ("Осваиваем Ethereum, 2-е изд.", "Поддержать перевод"),
-    "es": ("Dominando Ethereum, 2.ª ed.", "Apoyar la traducción"),
-    "pt": ("Dominando Ethereum, 2ª ed.", "Apoiar a tradução"),
-    "vi": ("Làm chủ Ethereum, ấn bản 2", "Ủng hộ bản dịch"),
-    "tr": ("Mastering Ethereum, 2. baskı", "Çeviriyi destekle"),
-    "ja": ("『マスタリング イーサリアム』第2版", "翻訳を支援する"),
-    "ko": ("『마스터링 이더리움』 2판", "번역 지원하기"),
-    "id": ("Menguasai Ethereum, edisi ke-2", "Dukung terjemahan"),
-    "th": ("Mastering Ethereum ฉบับที่ 2", "สนับสนุนการแปล"),
-    "zh": ("《精通以太坊》第2版", "支持翻译"),
+    "en": "Mastering Ethereum, 2nd Edition",
+    "ru": "Осваиваем Ethereum, 2-е изд.",
+    "es": "Dominando Ethereum, 2.ª ed.",
+    "pt": "Dominando Ethereum, 2ª ed.",
+    "vi": "Làm chủ Ethereum, ấn bản 2",
+    "tr": "Mastering Ethereum, 2. baskı",
+    "ja": "『マスタリング イーサリアム』第2版",
+    "ko": "『마스터링 이더리움』 2판",
+    "id": "Menguasai Ethereum, edisi ke-2",
+    "th": "Mastering Ethereum ฉบับที่ 2",
+    "zh": "《精通以太坊》第2版",
 }
-DEFAULT = ("Mastering Ethereum, 2nd Edition", "Support the translation")
+DEFAULT = "Mastering Ethereum, 2nd Edition"
 
-BANNER_TEXT = {
-    "en": "Free community edition with narrated audiobook · Found an error in the original? Report it upstream · Enjoying it? Support the project with crypto:",
-    "ru": "Перевод выполнен с помощью Grok-4.6 · Нашли ошибку — присылайте pull request · Перевод полезен? Поддержите автора криптой на токены:",
-    "es": "Traducción realizada con Grok-4.6 · ¿Encontraste un error? Envía un pull request · ¿Te fue útil? Apoya al autor con cripto:",
-    "pt": "Tradução feita com Grok-4.6 · Encontrou um erro? Envie um pull request · Foi útil? Apoie o autor com cripto:",
-    "vi": "Bản dịch thực hiện bằng Grok-4.6 · Phát hiện lỗi? Gửi pull request · Hữu ích? Ủng hộ tác giả bằng tiền mã hóa:",
-    "tr": "Grok-4.6 ile çevrilmiştir · Hata buldunuz mu? Pull request gönderin · Faydalı olduysa yazarı kripto ile destekleyin:",
-    "ja": "Grok-4.6による翻訳 · 誤りを見つけたらpull requestを · 役に立ったら暗号資産で著者を支援:",
-    "ko": "Grok-4.6으로 번역되었습니다 · 오류를 찾으셨나요? pull request를 본내 주세요 · 도움이 되었다면 암호화폐로 후원:",
-    "id": "Diterjemahkan dengan Grok-4.6 · Menemukan kesalahan? Kirim pull request · Bermanfaat? Dukung penulis dengan kripto:",
-    "th": "แปลโดย Grok-4.6 · พบข้อผิดพลาด? ส่ง pull request · มีประโยชน์? สนับสนุนผู้แปลด้วยคริปโต:",
-    "zh": "由 Grok-4.6 翻译 · 发现错误请提交 pull request · 觉得有用？用加密货币支持译者:",
+PULLS_URL = "https://github.com/alexpozdnyakof/mastering-ethereum-2/pulls"
+
+FOOTER_TEXT = {
+    "ru": "Нашли ошибку или хотите предложить улучшение перевода? Создайте {link}.",
+    "es": "¿Encontraste un error o quieres proponer una mejora de la traducción? Crea un {link}.",
+    "pt": "Encontrou um erro ou quer sugerir uma melhoria na tradução? Crie um {link}.",
+    "vi": "Phát hiện lỗi hoặc muốn đề xuất cải thiện bản dịch? Hãy tạo {link}.",
+    "tr": "Hata buldunuz veya çeviride iyileştirme önermek mi istiyorsunuz? Bir {link} oluşturun.",
+    "ja": "誤りや翻訳の改善提案がありますか? {link} を作成してください。",
+    "ko": "오류를 발견했거나 번역 개선을 제안하고 싶으신가요? {link}를 만들어 주세요.",
+    "id": "Menemukan kesalahan atau ingin mengusulkan perbaikan terjemahan? Buat {link}.",
+    "th": "พบข้อผิดพลาดหรืออยากเสนอแนะการแปล? สร้าง {link}",
+    "zh": "发现错误或想改进翻译？请创建 {link}。",
 }
-BANNER_DEFAULT = ("Translated with Grok-4.6 · Found an error? Send a pull request "
-                  "· Was it useful? Support the author with crypto:")
 
-BANNER = """<div style="max-width:800px;margin:3rem auto 2rem;padding:0 1.5rem">
-<div style="border:1px solid #30363d;border-radius:12px;padding:1rem 1.4rem;
-font-size:.85rem;color:#8b949e;text-align:center">
-{text} <a href="{host}/donate.html" style="color:#f778ba;font-weight:600">Donate Page</a>
-</div></div>"""
+FOOTER = """<div style="max-width:750px;margin:2.5rem auto 2rem;padding:0 15px;color:#8b949e">
+{text}
+</div>"""
 
 
 def first_paragraph(text):
@@ -70,7 +68,7 @@ def first_paragraph(text):
 def process(path, lang):
     text = path.read_text(encoding="utf-8")
     url = f"{HOST}/{lang}/{path.name}"
-    book, cta = LANGS.get(lang, DEFAULT)
+    book = LANGS.get(lang, DEFAULT)
 
     title_m = re.search(r"<title>(.*?)</title>", text)
     title = html.unescape(title_m.group(1)).strip() if title_m else book
@@ -92,9 +90,10 @@ def process(path, lang):
     )
     text = text.replace("</head>", metas + "</head>", 1)
 
-    banner_text = BANNER_TEXT.get(lang, BANNER_DEFAULT)
-    banner = BANNER.format(text=banner_text, host=HOST)
-    text = text.replace("</body>", banner + "\n</body>", 1)
+    if lang in FOOTER_TEXT:
+        link = f'<a href="{PULLS_URL}">pull request</a>'
+        footer = FOOTER.format(text=FOOTER_TEXT[lang].format(link=link))
+        text = text.replace("</body>", footer + "\n</body>", 1)
     path.write_text(text, encoding="utf-8")
 
 

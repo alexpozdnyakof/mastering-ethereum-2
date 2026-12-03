@@ -1,15 +1,20 @@
+<a href="https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html"><img src="buy-me-a-token-button.png" width="174" height="41" alt="Buy Me a Tokens"></a>
+<br>
+
 # Mastering Ethereum, 2. baskı — çok dilli baskı
 
-[Русский](README.ru.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md)
+[English (audio)](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Tiếng Việt](README.vi.md) | [Türkçe](README.tr.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Bahasa Indonesia](README.id.md) | [ไทย](README.th.md) | [中文](README.zh.md) | [Русский](README.ru.md)
 
 **Mastering Ethereum, 2nd Edition** kitabının 10 dilde ücretsiz çevrim içi sürümü,
 [ethereumbook/ethereumbook](https://github.com/ethereumbook/ethereumbook) kaynaklarından
 (mdBook + gettext) derlenmiş ve
 **[GitHub Pages](https://alexpozdnyakof.github.io/mastering-ethereum-2)** üzerinde yayımlanmıştır.
 
+**[Çevrimiçi oku](https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/)**
+
 | Dil | Kod | Dalga | Durum |
 |---|---|---|---|
-| [🇷🇺 Rusça](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | yayımlandı |
+| [🇬🇧 English (audio)](https://alexpozdnyakof.github.io/mastering-ethereum-2/en/) | `en` | — | yayımlandı |
 | [🇪🇸 İspanyolca](https://alexpozdnyakof.github.io/mastering-ethereum-2/es/) | `es` | 1 | yayımlandı |
 | [🇧🇷 Portekizce](https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/) | `pt` | 1 | yayımlandı |
 | [🇻🇳 Vietnamca](https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/) | `vi` | 1 | yayında |
@@ -19,14 +24,11 @@
 | [🇮🇩 Endonezce](https://alexpozdnyakof.github.io/mastering-ethereum-2/id/) | `id` | 2 | yayında |
 | [🇹🇭 Tayca](https://alexpozdnyakof.github.io/mastering-ethereum-2/th/) | `th` | 2 | yayında |
 | [🇨🇳 Çince](https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/) | `zh` | 3 | yayında |
+| [🇷🇺 Rusça](https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/) | `ru` | 1 | yayımlandı |
 
 Bir dil, kataloğu ≥%10 çevrildiğinde yayımlanır (CI denetler).
 
-Çeviride hata veya yanlışlık mı buldunuz? Lütfen pull request gönderin.
-Çeviri, sözlüklü özel bir ajan ve **Grok-4.6** modeli tarafından yapılmıştır.
-Çeviriyi beğendiyseniz — yazarı destekleyin:
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
-(XMR, BTC, tüm EVM ağlarında ETH/USDC, USDT-TRC20, SOL, TON).
+Çeviri [Bookbabel](https://github.com/alexpozdnyakof/bookbabel) ile yapılmıştır. Hata bulursanız lütfen pull request gönderin.
 
 ## Yazarlar
 
@@ -68,13 +70,11 @@ git fetch upstream
 git merge upstream/develop
 ```
 
-## Bağış
-
-**[Buy Me a Tokens](https://alexpozdnyakof.github.io/mastering-ethereum-2/donate.html)**
-
 ## Lisans
 
 Bu eser Creative Commons lisansı altındadır. Yayımdan sonraki ilk 12 ay boyunca [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution-NonCommercial-NoDerivatives) lisansıyla sunulur. Bu sürenin ardından [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (Attribution-ShareAlike) lisansıyla sunulur.
 
 Bu depodaki çeviriler CC BY-SA 4.0 kapsamında, yukarıda listelenen
 özgün yazarlar atıflanarak dağıtılır.
+
+Çeviri [Bookbabel](https://github.com/alexpozdnyakof/bookbabel) ile yapılmıştır. Hata bulursanız lütfen pull request gönderin.

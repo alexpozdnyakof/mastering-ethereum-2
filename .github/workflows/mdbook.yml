@@ -62,6 +62,24 @@ jobs:
               mdbook build -d "book/$lang"
           done
 
+      - name: Build English (source language, with audiobook pages)
+        run: |
+          . "$HOME/.cargo/env"
+          MDBOOK_OUTPUT__HTML__SITE_URL="/mastering-ethereum-2/en/" \
+            mdbook build -d book/en
+
+      - name: Fetch audiobook (if a release with it exists)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p book/audio /tmp/ab
+          if gh release download audiobook --dir /tmp/ab 2>/dev/null; then
+            for f in /tmp/ab/*.tar.gz; do tar xzf "$f" -C book/audio; done
+            echo "audiobook: $(find book/audio -name '*.mp3' | wc -l) mp3 files"
+          else
+            echo "no audiobook release yet, skipping"
+          fi
+
       - name: Landing page, sitemap, robots
         run: |
           mkdir -p book
@@ -73,6 +91,7 @@ jobs:
         run: |
           python3 scripts/seo_inject.py book \
             https://alexpozdnyakof.github.io/mastering-ethereum-2
+          python3 scripts/audio_inject.py book
           python3 scripts/generate_sitemap.py book \
             https://alexpozdnyakof.github.io/mastering-ethereum-2
 

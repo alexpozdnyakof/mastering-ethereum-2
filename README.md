@@ -73,8 +73,7 @@ MDBOOK_BOOK__LANGUAGE=ru \
 Sync with upstream:
 
 ```bash
-git fetch upstream
-git merge upstream/develop
+./scripts/sync-upstream.sh   # stages the delta; review and commit
 ```
 
 

@@ -2,51 +2,56 @@ name: Sync upstream
 
 on:
   schedule:
-    - cron: "0 6 * * *"   # раз в день, 06:00 UTC
+    - cron: "0 6 * * *"   # daily at 06:00 UTC
   workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Merge upstream/develop
-        id: merge
+      - name: Apply upstream delta
+        id: sync
         run: |
           git config user.name "upstream-sync[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote add upstream https://github.com/ethereumbook/ethereumbook.git
-          git fetch upstream develop
+          git fetch -q https://github.com/ethereumbook/ethereumbook.git develop
+          NEW=$(git rev-parse FETCH_HEAD)
+          OLD=$(tr -d '[:space:]' < .upstream-rev)
+          if [ "$OLD" = "$NEW" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git checkout -b "sync/upstream-$(date +%Y%m%d)"
-          if git merge upstream/develop --no-edit; then
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          if ./scripts/sync-upstream.sh; then
+            git commit -m "chore: sync upstream ($(date +%Y-%m-%d))"
             echo "merged=true" >> "$GITHUB_OUTPUT"
           else
             echo "merged=false" >> "$GITHUB_OUTPUT"
-            git merge --abort
           fi
 
       - name: Open PR
-        if: steps.merge.outputs.merged == 'true'
+        if: steps.sync.outputs.merged == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git push -u origin "sync/upstream-$(date +%Y%m%d)"
           gh pr create --fill \
             --title "Sync upstream ($(date +%Y-%m-%d))" \
-            --body "Автосинхронизация с ethereumbook/ethereumbook@develop. После мерджа сегменты с изменившимся оригиналом пометятся fuzzy — их перечислит \`scripts/report_delta.sh\`." || echo "PR уже существует"
+            --body "Automated delta sync from ethereumbook/ethereumbook@develop. Segments with changed source strings will be marked fuzzy; run \`scripts/report_delta.sh\` to list them." || echo "PR already exists"
 
       - name: Create issue on conflict
-        if: steps.merge.outputs.merged == 'false'
+        if: steps.sync.outputs.changed == 'true' && steps.sync.outputs.merged == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh issue create \
-            --title "Конфликт синхронизации с upstream ($(date +%Y-%m-%d))" \
-            --body "Автомердж upstream/develop упал с конфликтом. Синхронизировать вручную: \`git fetch upstream && git merge upstream/develop\`."
+            --title "Upstream sync conflict ($(date +%Y-%m-%d))" \
+            --body "Automatic delta sync from upstream failed with a conflict. Run \`./scripts/sync-upstream.sh\` locally and resolve the conflicts manually."

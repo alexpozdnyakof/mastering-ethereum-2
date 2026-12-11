@@ -1,0 +1,45 @@
+name: Update donation goals
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours at minute 23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check if goals are configured
+        id: guard
+        run: |
+          if [ -f donate-goals.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install crypto-goals
+        if: steps.guard.outputs.exists == 'true'
+        run: cargo install --git https://github.com/alexpozdnyakof/crypto-goals --locked --force
+
+      - name: Fetch balances
+        if: steps.guard.outputs.exists == 'true'
+        run: crypto-goals check --config donate-goals.json --out donate-data.json
+
+      - name: Commit updated progress
+        if: steps.guard.outputs.exists == 'true'
+        run: |
+          if git diff --quiet donate-data.json; then
+            echo "No balance changes"
+            exit 0
+          fi
+          git config user.name "donation-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add donate-data.json
+          git commit -m "chore(donations): update goal progress"
+          git push

@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-11T12:53:39.473164+00:00",
+  "maintainer": {
+    "note": "Fuel my AI — support BookBabel and the maintainer",
+    "addresses": {
+      "btc": "bc1qny33ux7pylv03rqjz6s4hy4x7sagjffx5l9yt6",
+      "evm": "0x5BB39fEAC68D42Cff6Fe45765030E4F59B7ebcd5",
+      "monero": "46Ct6pCzeD45iuM2ZEjbksHJCRVMX1qG77Rnmm3Nc84VT46yEDRqqRi7LV6M8Uni7gFgs2csfheuo1Mg8VfqfBV32r6tsXZ",
+      "solana": "iVqcGVzcWskd6WFHYeBA6PjgSkd5sGg5GEkVGBSDPfC",
+      "ton": "UQC4njwcntwyOUW9rh8jdDpzs3uoj4HdZRdJxkbu6TZp4ynT",
+      "tron": "TMMhcBnf8vtyUz3TyJiaxY134aXmPoqA1y"
+    }
+  },
+  "goals": [
+    {
+      "id": "ru",
+      "name": "Русская аудиокнига",
+      "target_usd": 35.0,
+      "addresses": {
+        "btc": {
+          "address": "bc1qcyu7zn2wz79uqw6r3jvn6yusnruzdxjjtrp8dy",
+          "path": "m/84'/0'/0'/0/0"
+        },
+        "evm": {
+          "address": "0x02fE1E43567377cF249E7532cC399F689Cb1d429",
+          "path": "m/44'/60'/0'/0/0"
+        },
+        "solana": {
+          "address": "D6TYcZfBomYZ9wDR9aVJSjy6mgb4q3VDofNerjBLwMQH",
+          "path": "m/44'/501'/0'/0'"
+        },
+        "ton": {
+          "address": "UQAfXAs7cFOZEeBR7ov-tP_dGw2a43SpuAQJ91XYomF3NYz4",
+          "path": "m/44'/607'/0'"
+        },
+        "tron": {
+          "address": "TLEBLinShaRXag9ud3dJcsBueH8Jpv56SL",
+          "path": "m/44'/195'/0'/0/0"
+        }
+      }
+    },
+    {
+      "id": "es",
+      "name": "Audiolibro en español",
+      "target_usd": 35.0,
+      "addresses": {
+        "btc": {
+          "address": "bc1qvj22qd9nveyuu0gew4799dlw0qrw5fy6lz3nvj",
+          "path": "m/84'/0'/0'/0/1"
+        },
+        "evm": {
+          "address": "0x61A40D8c616C4C297407B3E61aF32f836AC6338f",
+          "path": "m/44'/60'/0'/0/1"
+        },
+        "solana": {
+          "address": "Fpdj8X5jFaPFRU11tP9GPTGp6BuaXNLE1NoBroUFKt8e",
+          "path": "m/44'/501'/0'/1'"
+        },
+        "ton": {
+          "address": "UQBunW7ZP9gZQmoT2peQWc07runoW73JKGutkTwCR4awtHxe",
+          "path": "m/44'/607'/1'"
+        },
+        "tron": {
+          "address": "TVLip136uRXzUK8Q5X4ZwvMz2NxMCNKXKH",
+          "path": "m/44'/195'/0'/0/1"
+        }
+      }
+    },
+    {
+      "id": "pt",
+      "name": "Audiolivro em português",
+      "target_usd": 35.0,
+      "addresses": {
+        "btc": {
+          "address": "bc1qu4ecqddk0puqn5a695plsp2t2eefqhv8sm55ue",
+          "path": "m/84'/0'/0'/0/2"
+        },
+        "evm": {
+          "address": "0x5EA92F900A4B3CF7dD341F6e8a16061Fa9A60853",
+          "path": "m/44'/60'/0'/0/2"
+        },
+        "solana": {
+          "address": "6HfUsjJzZaboeGS66hKdTrisAnGCW6PJjL5427sa4tU5",
+          "path": "m/44'/501'/0'/2'"
+        },
+        "ton": {
+          "address": "UQBxNQYVpYI7Hh-XiK2ZBqbdDUz05nbAfDdmHhD1hL9ot2-9",
+          "path": "m/44'/607'/2'"
+        },
+        "tron": {
+          "address": "TF2bV16y7qttwJHjkqivPWezDTTzgCdH6M",
+          "path": "m/44'/195'/0'/0/2"
+        }
+      }
+    },
+    {
+      "id": "vi",
+      "name": "Sách nói tiếng Việt",
+      "target_usd": 35.0,
+      "addresses": {
+        "btc": {
+          "address": "bc1qxwdwr08h2j63uhl6edaqgk8fpdxpa0k4vt3ffy",
+          "path": "m/84'/0'/0'/0/3"
+        },
+        "evm": {
+          "address": "0x3A73B10c4E36B693B4a48256AFa744F853297F20",
+          "path": "m/44'/60'/0'/0/3"
+        },
+        "solana": {
+          "address": "AdsVa5H15QxwuYgLPCsXaQuUnvAu7tj6xVbRNkJwLmp1",
+          "path": "m/44'/501'/0'/3'"
+        },
+        "ton": {
+          "address": "UQCGMI7gMzQtuWBe3CTFOgV0pnh9xf48idGvrcoepi2LMrys",
+          "path": "m/44'/607'/3'"
+        },
+        "tron": {
+          "address": "TGwffC1GDunMKYsPtK4PybhXW4WpR1HwFE",
+          "path": "m/44'/195'/0'/0/3"
+        }
+      }
+    },
+    {
+      "id": "tr",
+      "name": "Türkçe sesli kitap",
+      "target_usd": 35.0,
+      "addresses": {
+        "btc": {
+          "address": "bc1qpw94n4kzty7246z2r9tctyc3znungm734q78y7",
+          "path": "m/84'/0'/0'/0/4"
+        },
+        "evm": {
+          "address": "0x8e2FE13994F0aB74Aff2314c3a4264B07e594B0c",
+          "path": "m/44'/60'/0'/0/4"
+        },
+        "solana": {
+          "address": "J3H3cVmqykWK2M4j7ymYdVGsqthb3nPrwiNU289JdN7f",
+          "path": "m/44'/501'/0'/4'"
+        },
+        "ton": {
+          "address": "UQDvuGjZfHTxajZ1-KvFZZMXSYPDgHSlVMQ9Oo_GRGb6_4ox",
+          "path": "m/44'/607'/4'"
+        },
+        "tron": {
+          "address": "TSmLvtwAnVr43LqiWc1HVUNBsFp3g82PHH",
+          "path": "m/44'/195'/0'/0/4"
+        }
+      }
+    },
+    {
+      "id": "ja",
+      "name": "日本語版オーディオブック",
+      "target_usd": 35.0,
+      "addresses": {
+        "btc": {
+          "address": "bc1qrxaqe6285m5k8d7v486ljrce2qts9a4wsxhnq5",
+          "path": "m/84'/0'/0'/0/5"
+        },
+        "evm": {
+          "address": "0xC224D4f9cC089cd50fe65F0B8b09AcF0F7229689",
+          "path": "m/44'/60'/0'/0/5"
+        },
+        "solana": {
+          "address": "GT7H8kZhVvmnH7Tym8KDykJ3EaxQEPgC38xbfW3ejLgN",
+          "path": "m/44'/501'/0'/5'"
+        },
+        "ton": {
+          "address": "UQAHWDTJtmX0HK_zeyKMafOsJUbHiEGmWgSgw5erJYKf3AQm",
+          "path": "m/44'/607'/5'"
+        },
+        "tron": {
+          "address": "TWDp7V4dagbuRV61fHtABF1vrt8u25xE7S",
+          "path": "m/44'/195'/0'/0/5"
+        }
+      }
+    },
+    {
+      "id": "ko",
+      "name": "한국어 오디오북",
+      "target_usd": 35.0,
+      "addresses": {
+        "btc": {
+          "address": "bc1q0zzscgpxpdwte35nftqxtf4prjpvk0y8y60zlh",
+          "path": "m/84'/0'/0'/0/6"
+        },
+        "evm": {
+          "address": "0x439683D04635f83554433d59D95db552814e2493",
+          "path": "m/44'/60'/0'/0/6"
+        },
+        "solana": {
+          "address": "HehshuscubWpJAAhASEtnhoyd7Sm47b7DVH6jDE7DVti",
+          "path": "m/44'/501'/0'/6'"
+        },
+        "ton": {
+          "address": "UQBLI_jfdmBLrIxsU4BfqViEbkC0vvJtaOQYNojV5X48NFfN",
+          "path": "m/44'/607'/6'"
+        },
+        "tron": {
+          "address": "TU29MyteW4yg1Tik51hM1GruTymvBwsq1k",
+          "path": "m/44'/195'/0'/0/6"
+        }
+      }
+    },
+    {
+      "id": "id",
+      "name": "Buku audio Bahasa Indonesia",
+      "target_usd": 35.0,
+      "addresses": {
+        "btc": {
+          "address": "bc1qllktwpqjcejwg4aj5y69cg33zlukeskmm4hpxs",
+          "path": "m/84'/0'/0'/0/7"
+        },
+        "evm": {
+          "address": "0x8E862B9dd816B9a22E4D56976EF6CFc3F90d367d",
+          "path": "m/44'/60'/0'/0/7"
+        },
+        "solana": {
+          "address": "BjJL7rAMX5iHWzNAzWcLjhEPgQCYwQf7Kt9kpoe2W1JN",
+          "path": "m/44'/501'/0'/7'"
+        },
+        "ton": {
+          "address": "UQCenDo9FhCFSZ-MuTStSWa7Cf38Tts_K2uqJADxSTQFhxSr",
+          "path": "m/44'/607'/7'"
+        },
+        "tron": {
+          "address": "TXoH9mJPhCaUEQsUTP9RUDx59wm624DWRb",
+          "path": "m/44'/195'/0'/0/7"
+        }
+      }
+    },
+    {
+      "id": "th",
+      "name": "หนังสือเสียงภาษาไทย",
+      "target_usd": 35.0,
+      "addresses": {
+        "btc": {
+          "address": "bc1qqdmduh6llpv23lxvyh00uwquh3a6wus59p3pnk",
+          "path": "m/84'/0'/0'/0/8"
+        },
+        "evm": {
+          "address": "0x0ea64258D33c2bDB137514ab582FE424D41038B9",
+          "path": "m/44'/60'/0'/0/8"
+        },
+        "solana": {
+          "address": "3wqCfm5p5LDKpXk6Q4TKT1caNHFWR7HrBZ5Zm27aaBt1",
+          "path": "m/44'/501'/0'/8'"
+        },
+        "ton": {
+          "address": "UQCYn52V68LUcpk8VHx6uD7zR86Xdt8u01cUtzVNPfhMrruN",
+          "path": "m/44'/607'/8'"
+        },
+        "tron": {
+          "address": "TYwSMjURoBj9sSRHaeBokb4a1GhdB6KVcq",
+          "path": "m/44'/195'/0'/0/8"
+        }
+      }
+    },
+    {
+      "id": "zh",
+      "name": "中文版有声书",
+      "target_usd": 35.0,
+      "addresses": {
+        "btc": {
+          "address": "bc1qfkjeyj373q9au4ymuz2ghjn0avyrjldhl9q6sx",
+          "path": "m/84'/0'/0'/0/9"
+        },
+        "evm": {
+          "address": "0xb5A8084Cc2Ac6D3aCCc916b7b1aA16Bd681b1243",
+          "path": "m/44'/60'/0'/0/9"
+        },
+        "solana": {
+          "address": "EMPxJek5GTcvMFNj5hnh9q1Byg8agQ1z8wNAFVf4f35i",
+          "path": "m/44'/501'/0'/9'"
+        },
+        "ton": {
+          "address": "UQD7EePpPMC12251ud6L3xn7aiE5Wai7UOCVnjh-2WZMbNVO",
+          "path": "m/44'/607'/9'"
+        },
+        "tron": {
+          "address": "TSKsMQiax8L1XrHhiu3dwYjEW81Ftz1GkJ",
+          "path": "m/44'/195'/0'/0/9"
+        }
+      }
+    }
+  ]
+}

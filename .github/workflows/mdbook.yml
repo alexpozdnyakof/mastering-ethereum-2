@@ -73,6 +73,7 @@ jobs:
           mkdir -p book
           cp index.html book/index.html
           cp donate.html book/donate.html
+          cp donate-goals.json donate-data.json book/
           cp -r donate-qr book/donate-qr
 
       - name: SEO tags and donate banners

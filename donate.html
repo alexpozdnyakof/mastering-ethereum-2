@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fuel my AI — support the Mastering Ethereum translation</title>
-<meta name="description" content="Support the multilingual translation of Mastering Ethereum, 2nd Edition: XMR, BTC, ETH (all EVM networks, USDC), SOL, USDT-TRC20, TON.">
+<title>Fuel my AI — support the Mastering Ethereum translation &amp; audiobooks</title>
+<meta name="description" content="Fund the next narrated audiobook of Mastering Ethereum, 2nd Edition in your language, or support the maintainer. BTC, EVM (ETH/USDC), USDT-TRC20, TON, SOL, XMR.">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -12,12 +12,27 @@
     margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: #0d1117; color: #e6edf3; line-height: 1.6;
   }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 3rem 1.25rem; }
   header { text-align: center; margin-bottom: 2.5rem; }
   h1 { font-size: 2rem; margin: 0 0 .5rem; }
   .grad { background: linear-gradient(90deg, #4a9eff, #a371f7, #f778ba);
           -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .sub { color: #8b949e; max-width: 620px; margin: 0 auto; }
+  .sub { color: #8b949e; max-width: 640px; margin: 0 auto; }
+  h2.section-title { font-size: 1.35rem; margin: 2.2rem 0 1rem; }
+  .goals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+  .goal-card {
+    background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+    padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .6rem;
+  }
+  .goal-card:hover { border-color: #4a9eff; }
+  .goal-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .goal-head h3 { margin: 0; font-size: 1rem; }
+  .lang-tag { font-size: .72rem; text-transform: uppercase; color: #a5d6ff; background: #0d1117;
+              border: 1px solid #30363d; border-radius: 6px; padding: .1rem .4rem; }
+  .bar { height: 8px; background: #0d1117; border-radius: 99px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, #4a9eff, #a371f7); width: 0; }
+  .amount { font-size: .82rem; color: #8b949e; }
+  .amount b { color: #e6edf3; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.25rem; }
   .card {
     background: #161b22; border: 1px solid #30363d; border-radius: 14px;
@@ -46,6 +61,19 @@
   }
   button:hover { background: #30363d; }
   button.copied { border-color: #3fb950; color: #3fb950; }
+  dialog {
+    background: #161b22; color: #e6edf3; border: 1px solid #30363d;
+    border-radius: 14px; padding: 1.5rem; max-width: 480px; width: calc(100% - 2rem);
+  }
+  dialog::backdrop { background: rgba(0,0,0,.7); }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .modal-head h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
+  .tabs button.active { border-color: #4a9eff; color: #a5d6ff; background: #0d1117; }
+  .modal-qr { background: #fff; padding: 12px; border-radius: 10px; width: 216px; height: 216px; margin: 0 auto 1rem; }
+  .modal-qr svg { width: 100%; height: 100%; display: block; }
+  .claim { font-size: .78rem; color: #8b949e; margin: .8rem 0 0; }
+  .claim a { color: #a5d6ff; }
   footer { text-align: center; margin-top: 2.5rem; font-size: .82rem; color: #6e7681; }
   footer a { color: inherit; }
 </style>
@@ -55,11 +83,19 @@
   <header>
     <h1>Fuel my <span class="grad">AI</span></h1>
     <p class="sub">Mastering Ethereum, 2nd Edition — a community translation into ten
-    languages. Free and ad-free. If the book helped you, donate the author
-    some crypto for AI: any network, any amount.</p>
+    languages. Free and ad-free. Fund the next narrated audiobook in your language,
+    or support the maintainer directly. All content stays free for everyone.</p>
   </header>
 
-  <div class="grid" id="cards"></div>
+  <section id="goals-section" hidden>
+    <h2 class="section-title">Audiobook goals</h2>
+    <div class="goals-grid" id="goals"></div>
+  </section>
+
+  <section id="maintainer">
+    <h2 class="section-title">Support the maintainer</h2>
+    <div class="grid" id="cards"></div>
+  </section>
 
   <footer>
     <p><a href="./">← Back to the book</a> ·
@@ -68,44 +104,173 @@
   </footer>
 </div>
 
+<dialog id="goal-dialog">
+  <div class="modal-head">
+    <div>
+      <h2 id="dlg-title"></h2>
+      <div class="amount" id="dlg-amount"></div>
+    </div>
+    <button id="dlg-close" aria-label="Close">✕</button>
+  </div>
+  <div class="tabs" id="dlg-tabs"></div>
+  <div class="modal-qr" id="dlg-qr"></div>
+  <p class="addr" id="dlg-addr"></p>
+  <button id="dlg-copy">Copy address</button>
+  <p class="claim">Sent from an exchange or to another goal?
+    <a id="dlg-claim" target="_blank" rel="noopener">Report your transaction hash</a> so we can credit this goal.</p>
+</dialog>
+
+<script src="./donate-qr/qrcode.min.js"></script>
 <script>
-const WALLETS = [
-  { id: "monero", name: "Monero", plain: "",
-    coins: ["XMR"],
+const FALLBACK_WALLETS = [
+  { id: "monero", name: "Monero", coins: ["XMR"],
     addr: "46Ct6pCzeD45iuM2ZEjbksHJCRVMX1qG77Rnmm3Nc84VT46yEDRqqRi7LV6M8Uni7gFgs2csfheuo1Mg8VfqfBV32r6tsXZ" },
-  { id: "bitcoin", name: "Bitcoin", plain: "",
-    coins: ["BTC"],
+  { id: "bitcoin", name: "Bitcoin", coins: ["BTC"],
     addr: "bc1qny33ux7pylv03rqjz6s4hy4x7sagjffx5l9yt6" },
-  { id: "eth", name: "Ethereum / EVM", plain: "one address, all EVM networks",
-    coins: ["ETH", "USDC"],
+  { id: "eth", name: "Ethereum / EVM", plain: "one address, all EVM networks", coins: ["ETH", "USDC"],
     addr: "0x5BB39fEAC68D42Cff6Fe45765030E4F59B7ebcd5" },
-  { id: "tron", name: "Tron", plain: "",
-    coins: ["TRX", "USDT-TRC20"],
+  { id: "tron", name: "Tron", coins: ["TRX", "USDT-TRC20"],
     addr: "TMMhcBnf8vtyUz3TyJiaxY134aXmPoqA1y" },
-  { id: "sol", name: "Solana", plain: "",
-    coins: ["SOL", "USDC-SPL"],
+  { id: "sol", name: "Solana", coins: ["SOL", "USDC-SPL"],
     addr: "iVqcGVzcWskd6WFHYeBA6PjgSkd5sGg5GEkVGBSDPfC" },
-  { id: "ton", name: "TON", plain: "",
-    coins: ["TON"],
+  { id: "ton", name: "TON", coins: ["TON"],
     addr: "UQC4njwcntwyOUW9rh8jdDpzs3uoj4HdZRdJxkbu6TZp4ynT" },
 ];
 
-const grid = document.getElementById("cards");
-for (const w of WALLETS) {
-  const card = document.createElement("div");
-  card.className = "card";
-  card.innerHTML = `
-    <div class="qr"><img src="./donate-qr/${w.id}.png" alt="QR ${w.name}" loading="lazy"></div>
-    <div class="info">
-      <div class="coin"><h2>${w.name}</h2></div>
-      ${w.plain ? `<p class="plain">${w.plain}</p>` : ""}
-      <ul class="coins">${w.coins.map(c => `<li>${c}</li>`).join("")}</ul>
-      <p class="addr">${w.addr}</p>
-      <button data-addr="${w.addr}">Copy address</button>
-    </div>`;
-  grid.appendChild(card);
+const CHAINS = [
+  { key: "btc", label: "Bitcoin", coins: "BTC" },
+  { key: "evm", label: "EVM", coins: "ETH · USDC" },
+  { key: "tron", label: "Tron", coins: "USDT-TRC20" },
+  { key: "ton", label: "TON", coins: "TON" },
+  { key: "solana", label: "Solana", coins: "SOL" },
+];
+const STATIC_QR = { monero: true, bitcoin: true, eth: true, tron: true, sol: true, ton: true };
+const CLAIM_URL = "https://github.com/alexpozdnyakof/mastering-ethereum-2/issues/new";
+
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtUsd = (n) => "$" + Number(n || 0).toFixed(2);
+
+function renderMaintainer(maintainer) {
+  const grid = document.getElementById("cards");
+  const addrs = maintainer ? maintainer.addresses : null;
+  const wallets = addrs ? [
+    { id: "monero", name: "Monero", coins: ["XMR"], addr: addrs.monero },
+    { id: "bitcoin", name: "Bitcoin", coins: ["BTC"], addr: addrs.btc },
+    { id: "eth", name: "Ethereum / EVM", plain: "one address, all EVM networks", coins: ["ETH", "USDC"], addr: addrs.evm },
+    { id: "tron", name: "Tron", coins: ["TRX", "USDT-TRC20"], addr: addrs.tron },
+    { id: "sol", name: "Solana", coins: ["SOL", "USDC-SPL"], addr: addrs.solana },
+    { id: "ton", name: "TON", coins: ["TON"], addr: addrs.ton },
+  ].filter(w => w.addr) : FALLBACK_WALLETS;
+
+  grid.innerHTML = "";
+  for (const w of wallets) {
+    const card = document.createElement("div");
+    card.className = "card";
+    const qrHtml = STATIC_QR[w.id]
+      ? `<div class="qr"><img src="./donate-qr/${w.id}.png" alt="QR ${esc(w.name)}" loading="lazy"></div>`
+      : "";
+    card.innerHTML = `
+      ${qrHtml}
+      <div class="info">
+        <div class="coin"><h2>${esc(w.name)}</h2></div>
+        ${w.plain ? `<p class="plain">${esc(w.plain)}</p>` : ""}
+        <ul class="coins">${w.coins.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+        <p class="addr">${esc(w.addr)}</p>
+        <button data-addr="${esc(w.addr)}">Copy address</button>
+      </div>`;
+    grid.appendChild(card);
+  }
 }
-grid.addEventListener("click", (ev) => {
+
+function renderGoals(goalsFile, progressData) {
+  const section = document.getElementById("goals-section");
+  const wrap = document.getElementById("goals");
+  const progressById = {};
+  for (const g of (progressData && progressData.goals) || []) progressById[g.id] = g;
+
+  wrap.innerHTML = "";
+  for (const g of goalsFile.goals) {
+    const p = progressById[g.id] || { raised_usd: 0 };
+    const pct = Math.min(100, (p.raised_usd / g.target_usd) * 100);
+    const card = document.createElement("div");
+    card.className = "goal-card";
+    card.id = `goal-${g.id}`;
+    if (location.hash === `#${g.id}`) {
+      card.style.borderColor = "#4a9eff";
+      card.style.boxShadow = "0 0 0 1px #4a9eff";
+      requestAnimationFrame(() => card.scrollIntoView({ block: "center" }));
+    }
+    card.innerHTML = `
+      <div class="goal-head"><h3>${esc(g.name)}</h3><span class="lang-tag">${esc(g.id)}</span></div>
+      <div class="bar"><span style="width:${pct.toFixed(1)}%"></span></div>
+      <div class="amount"><b>${fmtUsd(p.raised_usd)}</b> / ${fmtUsd(g.target_usd)}</div>
+      <button data-goal="${esc(g.id)}">Fund this audiobook</button>`;
+    wrap.appendChild(card);
+  }
+  section.hidden = false;
+
+  const dlg = document.getElementById("goal-dialog");
+  let activeGoal = null;
+  let activeChain = "btc";
+
+  function showChain() {
+    const ch = CHAINS.find(c => c.key === activeChain);
+    const entry = activeGoal.addresses[ch.key];
+    document.querySelectorAll("#dlg-tabs button").forEach(b => {
+      b.classList.toggle("active", b.dataset.chain === ch.key);
+    });
+    document.getElementById("dlg-qr").innerHTML = "";
+    if (typeof qrcode === "function") {
+      const qr = qrcode(0, "M");
+      qr.addData(entry.address);
+      qr.make();
+      document.getElementById("dlg-qr").innerHTML = qr.createSvgTag();
+    }
+    document.getElementById("dlg-addr").textContent = entry.address;
+    const copyBtn = document.getElementById("dlg-copy");
+    copyBtn.textContent = `Copy ${ch.label} address`;
+    copyBtn.classList.remove("copied");
+  }
+
+  function openGoal(id) {
+    activeGoal = goalsFile.goals.find(g => g.id === id);
+    if (!activeGoal) return;
+    const p = progressById[id] || { raised_usd: 0 };
+    document.getElementById("dlg-title").textContent = activeGoal.name;
+    document.getElementById("dlg-amount").textContent = `${fmtUsd(p.raised_usd)} raised of ${fmtUsd(activeGoal.target_usd)}`;
+    const tabs = document.getElementById("dlg-tabs");
+    tabs.innerHTML = "";
+    for (const ch of CHAINS) {
+      if (!activeGoal.addresses[ch.key]) continue;
+      const b = document.createElement("button");
+      b.dataset.chain = ch.key;
+      b.textContent = `${ch.label} (${ch.coins})`;
+      b.addEventListener("click", () => { activeChain = ch.key; showChain(); });
+      tabs.appendChild(b);
+    }
+    document.getElementById("dlg-claim").href =
+      `${CLAIM_URL}?title=${encodeURIComponent("Donation claim: " + activeGoal.id)}&body=${encodeURIComponent("Goal: " + activeGoal.id + "\nTx hash:\nNetwork:")}`;
+    activeChain = "btc";
+    showChain();
+    dlg.showModal();
+  }
+
+  wrap.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-goal]");
+    if (btn) openGoal(btn.dataset.goal);
+  });
+  document.getElementById("dlg-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
+  document.getElementById("dlg-copy").addEventListener("click", (ev) => {
+    const btn = ev.currentTarget;
+    navigator.clipboard.writeText(document.getElementById("dlg-addr").textContent).then(() => {
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+    });
+  });
+}
+
+document.getElementById("cards").addEventListener("click", (ev) => {
   const btn = ev.target.closest("button[data-addr]");
   if (!btn) return;
   navigator.clipboard.writeText(btn.dataset.addr).then(() => {
@@ -114,6 +279,23 @@ grid.addEventListener("click", (ev) => {
     setTimeout(() => { btn.textContent = "Copy address"; btn.classList.remove("copied"); }, 2000);
   });
 });
+
+(async function init() {
+  renderMaintainer(null);
+  try {
+    const [goalsRes, dataRes] = await Promise.all([
+      fetch("./donate-goals.json", { cache: "no-cache" }),
+      fetch("./donate-data.json", { cache: "no-cache" }).catch(() => null),
+    ]);
+    if (!goalsRes.ok) return;
+    const goalsFile = await goalsRes.json();
+    const dataFile = dataRes && dataRes.ok ? await dataRes.json() : null;
+    if (goalsFile.maintainer) renderMaintainer(goalsFile.maintainer);
+    if (Array.isArray(goalsFile.goals) && goalsFile.goals.length) renderGoals(goalsFile, dataFile);
+  } catch (e) {
+    console.warn("goals not loaded, showing maintainer wallets only", e);
+  }
+})();
 </script>
 </body>
 </html>

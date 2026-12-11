@@ -1,0 +1,282 @@
+{
+  "updated_at": "2026-12-11T12:53:58.411459+00:00",
+  "maintainer_usd": 0.0,
+  "goals": [
+    {
+      "id": "ru",
+      "name": "Русская аудиокнига",
+      "target_usd": 35.0,
+      "raised_usd": 0.0,
+      "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "evm_usdc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "tron": {
+          "amount": 0.0,
+          "usd": 0.0
+        }
+      }
+    },
+    {
+      "id": "es",
+      "name": "Audiolibro en español",
+      "target_usd": 35.0,
+      "raised_usd": 0.0,
+      "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "evm_usdc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "tron": {
+          "amount": 0.0,
+          "usd": 0.0
+        }
+      }
+    },
+    {
+      "id": "pt",
+      "name": "Audiolivro em português",
+      "target_usd": 35.0,
+      "raised_usd": 0.0,
+      "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "evm_usdc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "tron": {
+          "amount": 0.0,
+          "usd": 0.0
+        }
+      }
+    },
+    {
+      "id": "vi",
+      "name": "Sách nói tiếng Việt",
+      "target_usd": 35.0,
+      "raised_usd": 0.0,
+      "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "evm_usdc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "tron": {
+          "amount": 0.0,
+          "usd": 0.0
+        }
+      }
+    },
+    {
+      "id": "tr",
+      "name": "Türkçe sesli kitap",
+      "target_usd": 35.0,
+      "raised_usd": 0.0,
+      "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "evm_usdc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "tron": {
+          "amount": 0.0,
+          "usd": 0.0
+        }
+      }
+    },
+    {
+      "id": "ja",
+      "name": "日本語版オーディオブック",
+      "target_usd": 35.0,
+      "raised_usd": 0.0,
+      "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "evm_usdc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "tron": {
+          "amount": 0.0,
+          "usd": 0.0
+        }
+      }
+    },
+    {
+      "id": "ko",
+      "name": "한국어 오디오북",
+      "target_usd": 35.0,
+      "raised_usd": 0.0,
+      "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "evm_usdc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "tron": {
+          "amount": 0.0,
+          "usd": 0.0
+        }
+      }
+    },
+    {
+      "id": "id",
+      "name": "Buku audio Bahasa Indonesia",
+      "target_usd": 35.0,
+      "raised_usd": 0.0,
+      "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "evm_usdc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "tron": {
+          "amount": 0.0,
+          "usd": 0.0
+        }
+      }
+    },
+    {
+      "id": "th",
+      "name": "หนังสือเสียงภาษาไทย",
+      "target_usd": 35.0,
+      "raised_usd": 0.0,
+      "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "evm_usdc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "tron": {
+          "amount": 0.0,
+          "usd": 0.0
+        }
+      }
+    },
+    {
+      "id": "zh",
+      "name": "中文版有声书",
+      "target_usd": 35.0,
+      "raised_usd": 0.0,
+      "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "evm_usdc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "tron": {
+          "amount": 0.0,
+          "usd": 0.0
+        }
+      }
+    }
+  ]
+}

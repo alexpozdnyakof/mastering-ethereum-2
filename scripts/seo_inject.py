@@ -174,9 +174,22 @@ def about_and_toc(lang, titles, routes):
                 f'{html.escape(titles[route])}</a></li>'
             )
     toc = f"<ol>\n{''.join(items)}\n</ol>" if items else ""
+    fund_cta = {
+        "ru": "Поддержите озвучку этой книги на русском →",
+        "es": "Apoya el audiolibro en español →",
+        "pt": "Apoie o audiolivro em português →",
+        "vi": "Ủng hộ sách nói tiếng Việt →",
+        "tr": "Türkçe sesli kitabı destekle →",
+        "ja": "日本語版オーディオブックを支援する →",
+        "ko": "한국어 오디오북 후원하기 →",
+        "id": "Dukung buku audio Bahasa Indonesia →",
+        "th": "สนับสนุนหนังสือเสียงภาษาไทย →",
+        "zh": "支持中文版有声书 →",
+    }.get(lang)
+    cta = f'<p><a href="../donate.html#{lang}">{fund_cta}</a></p>\n' if fund_cta else ""
     return (
         f'<section id="about-edition">\n<h2>{about_title}</h2>\n'
-        f"<p>{md_links(about_text)}</p>\n</section>\n"
+        f"<p>{md_links(about_text)}</p>\n{cta}</section>\n"
         f'<nav id="toc">\n<h2>{toc_title}</h2>\n{toc}\n'
         f'<p><a href="../">{all_langs} →</a></p>\n</nav>\n'
     )

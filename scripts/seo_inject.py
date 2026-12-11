@@ -182,7 +182,14 @@ def about_and_toc(lang, titles, routes):
     )
 
 
-def process(path, lang, lang_root, langs_present, titles, routes):
+def iso_duration(seconds):
+    s = max(0, int(round(seconds)))
+    h, rem = divmod(s, 3600)
+    m, sec = divmod(rem, 60)
+    return f"PT{h}H{m}M{sec}S"
+
+
+def process(path, lang, lang_root, langs_present, titles, routes, audio_entries):
     rel = path.relative_to(lang_root).as_posix()
     if rel == "404.html":
         return
@@ -205,11 +212,18 @@ def process(path, lang, lang_root, langs_present, titles, routes):
 
     book = LANGS.get(lang, DEFAULT)
     chapter = page_title(text)
-    new_title = f"{chapter} - {book}" if chapter else book
+    has_audio = rel[:-5] in audio_entries if rel.endswith(".html") else False
+    if lang == "en" and rel == "index.html" and audio_entries:
+        new_title = f"{book} (with free audiobook)"
+    else:
+        new_title = f"{chapter} - {book}" if chapter else book
     url = f"{HOST}/{lang}/{rel}"
 
-    desc_text = first_paragraph(text)[:300]
-    desc = f"{book} — {chapter}. {desc_text}".strip()[:400]
+    desc_text = first_paragraph(text)[:(245 if has_audio else 300)]
+    desc = f"{book} — {chapter}. {desc_text}".strip()
+    if has_audio:
+        desc = f"{desc[:345]} Free online edition with narrated audiobook."
+    desc = desc[:400]
     desc_attr = html.escape(desc, quote=True)
     title_attr = html.escape(new_title, quote=True)
 
@@ -255,6 +269,39 @@ def process(path, lang, lang_root, langs_present, titles, routes):
             "url": f"{HOST}/{lang}/",
             "about": {"@type": "Thing", "name": "Ethereum"},
         }
+        if audio_entries:
+            parts = [
+                {
+                    "@type": "AudioObject",
+                    "name": entry.get("title", slug),
+                    "url": f"{HOST}/{lang}/{slug}.html",
+                    "duration": iso_duration(entry.get("duration_s", 0)),
+                    "encodingFormat": "audio/mpeg",
+                    "isAccessibleForFree": True,
+                }
+                for slug, entry in audio_entries.items()
+            ]
+            ld = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    ld,
+                    {
+                        "@type": "Audiobook",
+                        "@id": f"{HOST}/{lang}/#audiobook",
+                        "name": f"{book} (Audiobook)",
+                        "inLanguage": lang,
+                        "bookFormat": "https://schema.org/Audiobook",
+                        "translationOfWork": {"@id": f"{HOST}/#book"},
+                        "author": AUTHORS,
+                        "isAccessibleForFree": True,
+                        "url": f"{HOST}/{lang}/",
+                        "duration": iso_duration(
+                            sum(e.get("duration_s", 0) for e in audio_entries.values())
+                        ),
+                        "hasPart": parts,
+                    },
+                ],
+            }
         metas += ('<script type="application/ld+json">\n'
                   + json.dumps(ld, ensure_ascii=False, indent=2)
                   + "\n</script>\n")
@@ -284,14 +331,19 @@ def main():
     lang_roots = sorted(d for d in Path(BASE).iterdir() if d.is_dir())
     langs_present = [d.name for d in lang_roots if (d / "index.html").exists()]
     routes = summary_routes()
+    manifests = {}
+    for mf in Path("audio-manifest").glob("*.json"):
+        entries = json.loads(mf.read_text(encoding="utf-8"))
+        manifests[mf.stem] = {e["slug"]: e for e in entries}
     count = 0
     for lang_root in lang_roots:
         titles = {}
         for page in lang_root.rglob("*.html"):
             rel = page.relative_to(lang_root).as_posix()
             titles[rel] = page_title(page.read_text(encoding="utf-8"))
+        audio_entries = manifests.get(lang_root.name, {})
         for page in lang_root.rglob("*.html"):
-            process(page, lang_root.name, lang_root, langs_present, titles, routes)
+            process(page, lang_root.name, lang_root, langs_present, titles, routes, audio_entries)
             count += 1
     print(f"seo_inject: обработано {count} страниц")
 

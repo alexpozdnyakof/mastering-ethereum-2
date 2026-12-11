@@ -10,22 +10,74 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Book",
-  "name": "Mastering Ethereum, 2nd Edition",
-  "alternateName": "Осваиваем Ethereum, 2-е издание",
-  "author": [
-    {"@type": "Person", "name": "Andreas M. Antonopoulos"},
-    {"@type": "Person", "name": "Gavin Wood"},
-    {"@type": "Person", "name": "Carlo Parisi"},
-    {"@type": "Person", "name": "Alessandro Mazza"},
-    {"@type": "Person", "name": "Niccolò Pozzolini"}
-  ],
-  "publisher": {"@type": "Organization", "name": "O'Reilly Media"},
-  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "isAccessibleForFree": true,
-  "inLanguage": ["en", "ru", "es", "pt", "vi", "tr", "ja", "ko", "id", "th", "zh"],
-  "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/",
-  "about": {"@type": "Thing", "name": "Ethereum"}
+  "@graph": [
+    {
+      "@type": "Book",
+      "@id": "https://alexpozdnyakof.github.io/mastering-ethereum-2/#book",
+      "name": "Mastering Ethereum, 2nd Edition",
+      "alternateName": "Осваиваем Ethereum, 2-е издание",
+      "author": [
+        {"@type": "Person", "name": "Andreas M. Antonopoulos"},
+        {"@type": "Person", "name": "Gavin Wood"},
+        {"@type": "Person", "name": "Carlo Parisi"},
+        {"@type": "Person", "name": "Alessandro Mazza"},
+        {"@type": "Person", "name": "Niccolò Pozzolini"}
+      ],
+      "publisher": {"@type": "Organization", "name": "O'Reilly Media"},
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": ["en", "ru", "es", "pt", "vi", "tr", "ja", "ko", "id", "th", "zh"],
+      "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/",
+      "about": {"@type": "Thing", "name": "Ethereum"},
+      "workTranslation": [
+        {"@type": "Book", "name": "Осваиваем Ethereum, 2-е изд.", "inLanguage": "ru", "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/ru/"},
+        {"@type": "Book", "name": "Dominando Ethereum, 2.ª ed.", "inLanguage": "es", "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/es/"},
+        {"@type": "Book", "name": "Dominando Ethereum, 2ª ed.", "inLanguage": "pt", "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/pt/"},
+        {"@type": "Book", "name": "Làm chủ Ethereum, ấn bản 2", "inLanguage": "vi", "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/vi/"},
+        {"@type": "Book", "name": "Mastering Ethereum, 2. baskı", "inLanguage": "tr", "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/tr/"},
+        {"@type": "Book", "name": "『マスタリング イーサリアム』第2版", "inLanguage": "ja", "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/ja/"},
+        {"@type": "Book", "name": "『마스터링 이더리움』 2판", "inLanguage": "ko", "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/ko/"},
+        {"@type": "Book", "name": "Menguasai Ethereum, edisi ke-2", "inLanguage": "id", "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/id/"},
+        {"@type": "Book", "name": "Mastering Ethereum ฉบับที่ 2", "inLanguage": "th", "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/th/"},
+        {"@type": "Book", "name": "《精通以太坊》第2版", "inLanguage": "zh", "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/zh/"}
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "Mastering Ethereum, 2nd Edition — Multilingual Edition",
+      "url": "https://alexpozdnyakof.github.io/mastering-ethereum-2/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which languages is Mastering Ethereum, 2nd Edition available in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Free online translations are available in Russian, Spanish, Portuguese, Vietnamese, Turkish, Japanese, Korean, Indonesian, Thai, and Chinese, alongside the English edition."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a free audiobook of Mastering Ethereum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The English edition includes a free narrated audiobook for every chapter, where code listings are explained aloud instead of read character by character."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are the translations made and reviewed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Translations are generated with the open-source BookBabel tool using Grok-4.6 and per-language term glossaries, stored as gettext PO files, and can be improved by anyone via pull requests."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <style>
@@ -59,6 +111,16 @@
     <a href="./th/"><b>ไทย</b> · อ่าน</a>
     <a href="./zh/"><b>中文</b> · 阅读</a>
   </div>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <h3>Which languages is Mastering Ethereum, 2nd Edition available in?</h3>
+    <p>Free online translations are available in Russian, Spanish, Portuguese, Vietnamese, Turkish, Japanese, Korean, Indonesian, Thai, and Chinese, alongside the English edition.</p>
+    <h3>Is there a free audiobook of Mastering Ethereum?</h3>
+    <p>Yes. The English edition includes a free narrated audiobook for every chapter, where code listings are explained aloud instead of read character by character.</p>
+    <h3>How are the translations made and reviewed?</h3>
+    <p>Translations are generated with the open-source <a href="https://github.com/alexpozdnyakof/bookbabel">BookBabel</a> tool using Grok-4.6 and per-language term glossaries, stored as gettext PO files, and can be improved by anyone via pull requests.</p>
+  </section>
 
   <footer>
     <p>Original: <a href="https://github.com/ethereumbook/ethereumbook">ethereumbook/ethereumbook</a> ·

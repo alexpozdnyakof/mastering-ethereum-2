@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T06:33:42.565328975+00:00",
+  "updated_at": "2026-12-24T19:01:43.855610387+00:00",
   "maintainer_usd": 0.0,
   "goals": [
     {
@@ -8,6 +8,10 @@
       "target_usd": 35.0,
       "raised_usd": 0.0,
       "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
         "evm_usdc": {
           "amount": 0.0,
           "usd": 0.0
@@ -32,6 +36,10 @@
       "target_usd": 35.0,
       "raised_usd": 0.0,
       "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
         "evm_usdc": {
           "amount": 0.0,
           "usd": 0.0
@@ -56,6 +64,10 @@
       "target_usd": 35.0,
       "raised_usd": 0.0,
       "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
         "evm_usdc": {
           "amount": 0.0,
           "usd": 0.0
@@ -80,6 +92,10 @@
       "target_usd": 35.0,
       "raised_usd": 0.0,
       "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
         "evm_usdc": {
           "amount": 0.0,
           "usd": 0.0
@@ -104,6 +120,10 @@
       "target_usd": 35.0,
       "raised_usd": 0.0,
       "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
         "evm_usdc": {
           "amount": 0.0,
           "usd": 0.0
@@ -128,15 +148,15 @@
       "target_usd": 35.0,
       "raised_usd": 0.0,
       "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
         "evm_usdc": {
           "amount": 0.0,
           "usd": 0.0
         },
         "solana": {
-          "amount": 0.0,
-          "usd": 0.0
-        },
-        "ton": {
           "amount": 0.0,
           "usd": 0.0
         },
@@ -152,6 +172,10 @@
       "target_usd": 35.0,
       "raised_usd": 0.0,
       "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
         "evm_usdc": {
           "amount": 0.0,
           "usd": 0.0
@@ -176,6 +200,10 @@
       "target_usd": 35.0,
       "raised_usd": 0.0,
       "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
         "evm_usdc": {
           "amount": 0.0,
           "usd": 0.0
@@ -200,6 +228,10 @@
       "target_usd": 35.0,
       "raised_usd": 0.0,
       "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
         "evm_usdc": {
           "amount": 0.0,
           "usd": 0.0
@@ -224,6 +256,10 @@
       "target_usd": 35.0,
       "raised_usd": 0.0,
       "chains": {
+        "btc": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
         "evm_usdc": {
           "amount": 0.0,
           "usd": 0.0

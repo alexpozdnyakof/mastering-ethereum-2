@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T07:05:16.811638204+00:00",
+  "updated_at": "2026-12-28T22:49:41.007843261+00:00",
   "maintainer_usd": 0.0,
   "goals": [
     {
@@ -45,10 +45,6 @@
           "usd": 0.0
         },
         "solana": {
-          "amount": 0.0,
-          "usd": 0.0
-        },
-        "ton": {
           "amount": 0.0,
           "usd": 0.0
         },
@@ -104,10 +100,6 @@
           "amount": 0.0,
           "usd": 0.0
         },
-        "ton": {
-          "amount": 0.0,
-          "usd": 0.0
-        },
         "tron": {
           "amount": 0.0,
           "usd": 0.0
@@ -129,6 +121,10 @@
           "usd": 0.0
         },
         "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
           "amount": 0.0,
           "usd": 0.0
         },
@@ -212,10 +208,6 @@
           "amount": 0.0,
           "usd": 0.0
         },
-        "ton": {
-          "amount": 0.0,
-          "usd": 0.0
-        },
         "tron": {
           "amount": 0.0,
           "usd": 0.0
@@ -237,6 +229,10 @@
           "usd": 0.0
         },
         "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
           "amount": 0.0,
           "usd": 0.0
         },

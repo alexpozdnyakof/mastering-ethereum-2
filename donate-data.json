@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T22:49:41.007843261+00:00",
+  "updated_at": "2026-12-29T07:30:22.706891348+00:00",
   "maintainer_usd": 0.0,
   "goals": [
     {
@@ -48,6 +48,10 @@
           "amount": 0.0,
           "usd": 0.0
         },
+        "ton": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
         "tron": {
           "amount": 0.0,
           "usd": 0.0
@@ -72,10 +76,6 @@
           "amount": 0.0,
           "usd": 0.0
         },
-        "ton": {
-          "amount": 0.0,
-          "usd": 0.0
-        },
         "tron": {
           "amount": 0.0,
           "usd": 0.0
@@ -97,6 +97,10 @@
           "usd": 0.0
         },
         "solana": {
+          "amount": 0.0,
+          "usd": 0.0
+        },
+        "ton": {
           "amount": 0.0,
           "usd": 0.0
         },
